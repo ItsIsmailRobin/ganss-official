@@ -16,7 +16,7 @@
 
 > [!NOTE]
 > This is an **unofficial community mirror**. It is not made, endorsed or supported by GANSS.
-> The driver code is GANSS's own, copied unchanged. Only the favicon, page title/search tags and a small corner badge were added.
+> The driver code is GANSS's own. Added on top: the favicon, page title/search tags, a small corner badge, and [three small fixes](#fixes-over-the-official-driver) so the keyboard is remembered.
 > For warranty or official support, use [ganss.driveall.cn](https://ganss.driveall.cn) or contact GANSS.
 
 ---
@@ -72,6 +72,14 @@ npx serve -s .
 ```
 
 Then open <http://localhost:3000> in Chrome or Edge. Any static server with a single-page fallback works.
+
+## Fixes over the official driver
+
+Applied by [`tools/patch_site.py`](tools/patch_site.py) after every sync:
+
+1. **Keyboard is no longer forgotten.** When a few packets time out, the official code removes the browser's USB permission and sends you back to the device list, so you have to add the keyboard again. The mirror only closes the connection; click the keyboard again to reconnect.
+2. **More patient with a busy keyboard.** Each packet waits 800 ms (was 500 ms) and retries 5 times (was 3).
+3. **Auto-reconnect on load.** Any GANSS keyboard the browser already allowed reconnects on page load, even if the saved "last device" was cleared.
 
 ## Firmware
 
@@ -132,4 +140,11 @@ All GANSS models that the official web driver supports. Nothing is limited to on
 
 If GANSS would like this mirror changed or removed, please [open an issue](https://github.com/ItsIsmailRobin/ganss-official/issues).
 
-<sub>Keywords: GANSS driver, GANSS all models, GANSS web driver, GANSS software download, GANSS keyboard software, GS3101T-PRO driver, GS3101T PRO firmware, ganss.driveall.cn, driveall, GANSS RGB software, WebHID keyboard configurator.</sub>
+<details>
+<summary><sub>Search keywords</sub></summary>
+<sub>
+
+GANSS driver · GANSS web driver · GANSS driver download · GANSS software · GANSS keyboard software · GANSS keyboard driver · GANSS app · GANSS configurator · GANSS RGB software · GANSS macro software · GANSS firmware · GANSS firmware update · GANSS online driver · GANSS driver not working · GANSS driver alternative · GANSS driver backup · GANSS driver mirror · ganss.driveall.cn · ganss driveall · driveall driver · GANSS magnetic keyboard driver · GANSS hall effect keyboard · GANSS rapid trigger · GANSS TFT screen software · GANSS screen GIF upload · GS3101T-PRO driver · GS3101T PRO software · GS3101T-PRO firmware 1.19 · GS3075T driver · GANSS 2.4G dongle driver · GANSS wired keyboard setup · WebHID keyboard driver · keyboard configurator Chrome · keyboard remap online · GANSS all models
+
+</sub>
+</details>

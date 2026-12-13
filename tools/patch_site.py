@@ -62,7 +62,7 @@ BADGE = f"""{BODY_START}
 
 
 def strip(html: str, start: str, end: str) -> str:
-    return re.sub(re.escape(start) + r".*?" + re.escape(end) + r"\s*", "", html, flags=re.S)
+    return re.sub(re.escape(start) + r".*?" + re.escape(end) + r"\n[ \t]*", "", html, flags=re.S)
 
 
 def patch(html: str) -> str:
@@ -71,12 +71,62 @@ def patch(html: str) -> str:
     html = re.sub(r"<title>.*?</title>", f"<title>{TITLE}</title>", html, count=1, flags=re.S)
     if "</head>" not in html or "</body>" not in html:
         raise SystemExit("index.html has no </head> or </body>; not patching")
-    html = html.replace("</head>", f"  {HEAD}\n  </head>", 1)
-    html = html.replace("</body>", f"  {BADGE}\n  </body>", 1)
+    html = html.replace("</head>", f"{HEAD}\n  </head>", 1)
+    html = html.replace("</body>", f"{BADGE}\n  </body>", 1)
     return html
+
+
+# Fixes for the official driver code. Each regex must match exactly once in the
+# assets; already-patched files are detected by `done` and left alone.
+ASSET_FIXES = [
+    {
+        # After 3 timed-out packets the official code forgets the keyboard's USB
+        # permission and clears the saved device, so the page bounces back to the
+        # device list and the keyboard has to be added again. Only close it instead.
+        "name": "keep device after timeout",
+        "find": r"(\w+)&&\(await (\w+)\.closeDevice\(\1\),\2\.devices\.delete\(\1\),\2\.historyConnect=\{\}\),await \w+\.forget\(\)\}",
+        "repl": r"\1&&await \2.closeDevice(\1)}",
+        "done": r"\w+&&await \w+\.closeDevice\(\w+\)\}return location\.pathname",
+    },
+    {
+        # Give a busy keyboard a little longer before a packet counts as lost.
+        "name": "longer packet timeout",
+        "find": r"timeout:(\w+)=500,maxRetries:(\w+)=3\b",
+        "repl": r"timeout:\1=800,maxRetries:\2=5",
+        "done": r"timeout:\w+=800,maxRetries:\w+=5\b",
+    },
+    {
+        # Reconnect any keyboard the browser already allowed on page load, even
+        # when the saved "last device" entry is empty.
+        "name": "always reconnect allowed devices",
+        "find": r"(\],)(\w+)=!1(;function \w+\(\w+\)\{var \w+,\w+;\w+\.value=\{productName:)",
+        "repl": r"\1\2=!0\3",
+        "done": r"\],\w+=!0;function \w+\(\w+\)\{var \w+,\w+;\w+\.value=\{productName:",
+    },
+]
+
+
+def patch_assets(assets: Path) -> bool:
+    """Apply ASSET_FIXES to the JS chunks. Returns False if any fix found no target."""
+    files = {p: p.read_text(encoding="utf-8") for p in sorted(assets.glob("*.js"))}
+    ok = True
+    for fix in ASSET_FIXES:
+        hits = [p for p, s in files.items() if len(re.findall(fix["find"], s)) == 1]
+        if len(hits) == 1:
+            files[hits[0]] = re.sub(fix["find"], fix["repl"], files[hits[0]], count=1)
+            hits[0].write_text(files[hits[0]], encoding="utf-8")
+            print(f"fixed: {fix['name']} ({hits[0].name})")
+        elif any(re.search(fix["done"], s) for s in files.values()):
+            print(f"already fixed: {fix['name']}")
+        else:
+            print(f"WARNING: no target for '{fix['name']}' (official code changed?)")
+            ok = False
+    return ok
 
 
 if __name__ == "__main__":
     path = Path(sys.argv[1] if len(sys.argv) > 1 else "index.html")
     path.write_text(patch(path.read_text(encoding="utf-8")), encoding="utf-8")
     print("patched", path)
+    if not patch_assets(path.parent / "assets"):
+        print("::warning::Some driver fixes did not apply; check tools/patch_site.py")
