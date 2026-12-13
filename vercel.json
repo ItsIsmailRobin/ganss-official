@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/:file([^/]+\\.(?:exe|bin|hex|zip))",
+      "destination": "/firmware/:file"
+    },
+    {
       "source": "/((?!assets/|gif-lighting/|firmware/|docs/|favicon\\.(?:ico|svg)|robots\\.txt|sitemap\\.xml).*)",
       "destination": "/index.html"
     }

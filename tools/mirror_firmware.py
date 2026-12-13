@@ -54,8 +54,11 @@ def local_path_for(file_name: str) -> tuple[str, str, bool]:
         rel = "firmware/" + path
         absolute = True
     else:
-        rel = file_name.lstrip("/")
-        url = urllib.parse.urljoin(BASE, urllib.parse.quote(rel))
+        # The driver fetches these from its own origin (/<file_name>). They are
+        # stored in firmware/ and vercel.json maps the root URL onto that folder.
+        name = file_name.lstrip("/")
+        url = urllib.parse.urljoin(BASE, urllib.parse.quote(name))
+        rel = "firmware/" + name
         absolute = False
     rel = posixpath.normpath(urllib.parse.unquote(rel))
     if rel.startswith("../") or rel.startswith("/") or rel in (".", ""):
