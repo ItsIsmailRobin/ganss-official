@@ -127,6 +127,7 @@ BADGE = f"""{BODY_START}
         white-space:nowrap;transition:border-color .15s,color .15s}}
       #mirror-disc:hover,#mirror-disc:focus-visible{{border-color:#FF6A0A;color:#FF6A0A;outline:none}}
       html.dark #mirror-disc{{background:transparent;color:#e9e9ee;border-color:rgba(255,255,255,.18)}}
+      .n-layout-sider--collapsed #mirror-disc,#mirror-disc[hidden]{{display:none}}
       html.dark #mirror-disc:hover{{border-color:#FF6A0A;color:#FF6A0A}}
       #mirror-badge .mb-visits[hidden]{{display:none}}
       #mirror-badge .mb-more{{display:inline-flex;max-width:0;overflow:hidden;opacity:0;transition:max-width .3s ease,opacity .2s}}
@@ -167,6 +168,8 @@ BADGE = f"""{BODY_START}
         // Disconnect button next to "Wired Connection": closes the keyboard and goes home.
         function addDisconnect() {{
           var usb = document.querySelector('.n-layout-sider i[class*="i-carbon:usb"]');
+          var old = document.getElementById("mirror-disc"), side = old && old.closest(".n-layout-sider");
+          if (side) old.hidden = side.getBoundingClientRect().width < 160;
           if (!usb || document.getElementById("mirror-disc")) return;
           var row = usb.parentElement;
           var b = document.createElement("button");
@@ -184,6 +187,8 @@ BADGE = f"""{BODY_START}
         function later() {{ if (!queued) queued = requestAnimationFrame(function () {{ queued = 0; fit(); addDisconnect(); }}); }}
         new MutationObserver(later).observe(document.documentElement, {{ childList: true, subtree: true }});
         addEventListener("resize", later);
+        document.addEventListener("transitionend", later, true);
+        document.addEventListener("click", function () {{ setTimeout(later, 350); }}, true);
 
         // Lifetime visits: each browser is counted once.
         var api = "https://abacus.jasoncameron.dev/", key = "ganss-official.vercel.app/visits", seen = false;
@@ -196,6 +201,8 @@ BADGE = f"""{BODY_START}
             try {{ localStorage.setItem("mirror-visited", "1"); }} catch (e) {{}}
             document.getElementById("mirror-visits-n").textContent = n.toLocaleString("en-US") + (n === 1 ? " Visit" : " Visits");
             document.getElementById("mirror-visits").hidden = false;
+            var sv = document.getElementById("ms-visits");
+            if (sv) {{ sv.textContent = n.toLocaleString("en-US") + (n === 1 ? " Page Visit" : " Page Visits"); sv.hidden = false; }}
           }})
           .catch(function () {{}});
       }})();
@@ -233,49 +240,51 @@ def seo_content(names: list[str]) -> str:
     return f"""{APP_START}
     <style>
       #mirror-splash{{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;
-        padding:24px;overflow:hidden;color:#fff;font:400 15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-        background:radial-gradient(1200px 600px at 15% 10%,rgba(255,255,255,.18),transparent 60%),
-          radial-gradient(900px 500px at 90% 100%,rgba(140,40,0,.35),transparent 60%),
-          linear-gradient(135deg,#ff8a2a 0%,#ff6a0a 45%,#f25400 100%);
+        padding:24px;overflow:hidden;color:#1c140e;font:400 15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+        background:radial-gradient(900px 500px at 12% 0%,rgba(255,106,10,.10),transparent 60%),
+          radial-gradient(800px 480px at 95% 100%,rgba(255,106,10,.08),transparent 60%),#fff;
         animation:mirror-splash 5s ease forwards}}
       @keyframes mirror-splash{{0%{{opacity:0}}10%{{opacity:1}}90%{{opacity:1}}100%{{opacity:0;visibility:hidden}}}}
       #mirror-splash .ms-card{{width:min(580px,100%);text-align:center;animation:mirror-rise .6s cubic-bezier(.2,.8,.2,1) both}}
       @keyframes mirror-rise{{from{{transform:translateY(14px) scale(.98)}}to{{transform:none}}}}
       #mirror-splash .ms-logo{{width:84px;height:84px;margin:0 auto 18px;padding:15px;border-radius:24px;background:#fff;
-        box-shadow:0 18px 40px -16px rgba(120,30,0,.55),0 0 0 6px rgba(255,255,255,.14);animation:mirror-pulse 2s ease-in-out infinite}}
-      @keyframes mirror-pulse{{0%,100%{{box-shadow:0 18px 40px -16px rgba(120,30,0,.55),0 0 0 6px rgba(255,255,255,.14)}}
-        50%{{box-shadow:0 18px 40px -16px rgba(120,30,0,.55),0 0 0 12px rgba(255,255,255,.06)}}}}
+        box-shadow:0 18px 40px -16px rgba(255,106,10,.55),0 0 0 6px rgba(255,106,10,.10);animation:mirror-pulse 2s ease-in-out infinite}}
+      @keyframes mirror-pulse{{0%,100%{{box-shadow:0 18px 40px -16px rgba(255,106,10,.55),0 0 0 6px rgba(255,106,10,.10)}}
+        50%{{box-shadow:0 18px 40px -16px rgba(255,106,10,.55),0 0 0 12px rgba(255,106,10,.04)}}}}
       #mirror-splash .ms-logo svg{{width:100%;height:100%;display:block}}
-      #mirror-splash h1{{margin:0;font-size:34px;line-height:1.15;font-weight:800;letter-spacing:-.6px;text-shadow:0 2px 14px rgba(120,30,0,.25)}}
-      #mirror-splash .ms-sub{{display:inline-block;margin:10px 0 0;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:600;
-        background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28)}}
-      #mirror-splash .ms-desc{{margin:16px auto 0;max-width:480px;font-size:14px;color:rgba(255,255,255,.88)}}
-      #mirror-splash h2{{margin:22px 0 10px;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,.7)}}
+      #mirror-splash h1{{margin:0;font-size:34px;line-height:1.15;font-weight:800;letter-spacing:-.6px}}
+      #mirror-splash .ms-sub{{display:inline-block;margin:10px 0 0;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:600;color:#FF6A0A;
+        background:rgba(255,106,10,.08);border:1px solid rgba(255,106,10,.22)}}
+      #mirror-splash .ms-desc{{margin:16px auto 0;max-width:480px;font-size:14px;color:rgba(28,20,14,.66)}}
+      #mirror-splash h2{{margin:22px 0 10px;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:rgba(28,20,14,.45)}}
       #mirror-splash ul{{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}}
-      #mirror-splash li{{padding:4px 11px;border-radius:99px;font-size:12px;font-weight:600;background:rgba(255,255,255,.14);
-        border:1px solid rgba(255,255,255,.24)}}
-      #mirror-splash .ms-bar{{height:4px;width:200px;margin:26px auto 0;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}}
-      #mirror-splash .ms-bar i{{display:block;height:100%;width:100%;background:#fff;border-radius:inherit;transform-origin:left;
+      #mirror-splash li{{padding:4px 11px;border-radius:99px;font-size:12px;font-weight:600;background:rgba(255,106,10,.07);
+        border:1px solid rgba(255,106,10,.18)}}
+      #mirror-splash .ms-bar{{height:4px;width:200px;margin:26px auto 0;border-radius:99px;background:rgba(255,106,10,.15);overflow:hidden}}
+      #mirror-splash .ms-bar i{{display:block;height:100%;width:100%;background:#FF6A0A;border-radius:inherit;transform-origin:left;
         animation:mirror-load 4.5s cubic-bezier(.4,0,.2,1) forwards}}
       @keyframes mirror-load{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}
       #mirror-splash .ms-actions{{display:flex;justify-content:center;gap:8px;margin:22px 0 0;flex-wrap:wrap}}
       #mirror-splash .ms-btn{{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:99px;
         font-size:13px;font-weight:600;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}}
       #mirror-splash .ms-btn svg{{width:18px;height:18px;flex:none}}
-      #mirror-splash .ms-gh{{background:#fff;color:#1c140e;box-shadow:0 8px 20px -10px rgba(120,30,0,.6)}}
-      #mirror-splash .ms-gh:hover{{transform:translateY(-1px);box-shadow:0 12px 24px -10px rgba(120,30,0,.7)}}
-      #mirror-splash .ms-fw{{color:#fff;border:1px solid rgba(255,255,255,.45)}}
-      #mirror-splash .ms-fw:hover{{background:rgba(255,255,255,.14)}}
+      #mirror-splash .ms-gh{{background:#1c140e;color:#fff;box-shadow:0 8px 20px -10px rgba(28,20,14,.6)}}
+      #mirror-splash .ms-gh:hover{{transform:translateY(-1px);box-shadow:0 12px 24px -10px rgba(28,20,14,.7)}}
+      #mirror-splash .ms-fw{{color:#FF6A0A;border:1px solid rgba(255,106,10,.45)}}
+      #mirror-splash .ms-fw:hover{{background:rgba(255,106,10,.08);border-color:#FF6A0A}}
       #mirror-splash .ms-btn:active{{transform:translateY(0) scale(.98)}}
-      #mirror-splash .ms-btn:focus-visible{{outline:2px solid #fff;outline-offset:3px}}
-      #mirror-splash .ms-foot{{margin:16px 0 0;font-size:12px;color:rgba(255,255,255,.7)}}
+      #mirror-splash .ms-btn:focus-visible{{outline:2px solid #FF6A0A;outline-offset:3px}}
+      #mirror-splash .ms-foot{{margin:16px 0 0;font-size:12px;color:rgba(28,20,14,.5)}}
+      #mirror-splash .ms-visits{{display:inline-flex;align-items:center;gap:6px;margin:6px 0 0;font-size:12px;font-weight:600;color:#FF6A0A}}
+      #mirror-splash .ms-visits[hidden]{{display:none}}
+      #mirror-splash .ms-visits::before{{content:"";width:6px;height:6px;border-radius:50%;background:#FF6A0A}}
       @media (prefers-reduced-motion:reduce){{#mirror-splash .ms-card,#mirror-splash .ms-bar i,#mirror-splash .ms-logo{{animation:none}}}}
     </style>
     <div id="mirror-splash" role="status" aria-label="Loading GANSS Web Driver">
       <main class="ms-card">
         <div class="ms-logo">{LOGO_SVG}</div>
         <h1>GANSS Web Driver</h1>
-        <p class="ms-sub">Community Mirror · Revenger</p>
+        <p class="ms-sub">Community Mirror By Revenger</p>
         <p class="ms-desc">Configure any GANSS keyboard in Chrome or Edge over USB: key remapping, RGB lighting,
         macros, advanced keys like rapid trigger, DKS and SOCD, the TFT screen, profiles and firmware updates.</p>
         <h2>Supported GANSS keyboards</h2>
@@ -286,6 +295,7 @@ def seo_content(names: list[str]) -> str:
           <a class="ms-btn ms-fw" href="{REPO_URL}/tree/main/firmware" target="_blank" rel="noopener">GANSS firmware download</a>
         </div>
         <p class="ms-foot">Not affiliated with GANSS</p>
+        <p class="ms-visits" id="ms-visits" hidden></p>
         <noscript><p>Turn on JavaScript to use the GANSS driver.</p></noscript>
       </main>
     </div>
