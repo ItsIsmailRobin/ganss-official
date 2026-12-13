@@ -1,0 +1,1 @@
+import{T as r}from"./layout-classic-ExAYBiru-m1.js";import{aK as e,aM as t,aN as c}from"./vendor-BuNVqveH-m1.js";const i=e({__name:"musicDiy",props:{controller:{}},setup(o){return(n,a)=>(c(),t(r,{controller:o.controller},null,8,["controller"]))}});export{i as _};

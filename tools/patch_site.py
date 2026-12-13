@@ -243,9 +243,38 @@ def patch_assets(assets: Path) -> bool:
     return ok
 
 
+# Early visitors cached the assets as "immutable" for a year, so a changed file under
+# the same name never reaches them. Every asset gets this tag in its name; change the
+# tag to force every browser to download fresh copies.
+CACHE_TAG = "m1"
+
+
+def tag_assets(site: Path) -> None:
+    assets = site / "assets"
+    tag_re = re.compile(rf"-{CACHE_TAG}(\.[A-Za-z0-9]+)$")
+    renames = {}
+    for f in sorted(assets.iterdir()):
+        if f.is_file() and not tag_re.search(f.name):
+            new = f.with_name(f"{f.stem}-{CACHE_TAG}{f.suffix}")
+            f.replace(new)  # a fresh official copy replaces the older tagged one
+            renames[f.name] = new.name
+    if not renames:
+        print("assets already tagged")
+        return
+    pattern = re.compile("|".join(re.escape(n) for n in sorted(renames, key=len, reverse=True)))
+    texts = [p for p in assets.iterdir() if p.suffix in (".js", ".css", ".html", ".json")] + [site / "index.html"]
+    for t in texts:
+        src = t.read_text(encoding="utf-8", errors="surrogateescape")
+        out = pattern.sub(lambda m: renames[m.group(0)], src)
+        if out != src:
+            t.write_text(out, encoding="utf-8", errors="surrogateescape")
+    print(f"tagged {len(renames)} assets with -{CACHE_TAG}")
+
+
 if __name__ == "__main__":
     path = Path(sys.argv[1] if len(sys.argv) > 1 else "index.html")
     path.write_text(patch(path.read_text(encoding="utf-8"), path.parent), encoding="utf-8")
     print("patched", path)
     if not patch_assets(path.parent / "assets"):
         print("::warning::Some driver fixes did not apply; check tools/patch_site.py")
+    tag_assets(path.parent)
