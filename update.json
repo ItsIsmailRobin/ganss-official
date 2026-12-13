@@ -1,0 +1,99 @@
+[
+  {
+    "productId": 32954,
+    "productName": "G61-MAG",
+    "v": "1.18",
+    "file_name": "G61-MAG_0.01_V1.18.exe",
+    "log": "升级日志",
+    "updates": [
+      {
+        "type": "优化",
+        "content": "功能按键,升级完请校准再使用",
+        "type2": "優化",
+        "content2": "功能按鍵",
+        "type1": "Optimization",
+        "content1": "Function keys."
+      }
+    ],
+    "officialFileName": "G61-MAG_0.01_V1.18.exe"
+  },
+  {
+    "productId": 32777,
+    "productName": "GS3101T-PRO",
+    "v": "1.19",
+    "file_name": "GS3101T-PRO_V1.19.exe",
+    "log": "升级日志",
+    "updates": [
+      {
+        "type": "优化",
+        "content": "功能按键,升级完请校准再使用",
+        "type2": "優化",
+        "content2": "功能按鍵",
+        "type1": "Optimization",
+        "content1": "Function keys."
+      }
+    ],
+    "officialFileName": "GS3101T-PRO_V1.19.exe"
+  },
+  {
+    "productId": 591,
+    "productName": "GS3087T-PRO",
+    "v": "1.18",
+    "file_name": "GS3087T-PRO_V1.18.exe",
+    "log": "升级日志",
+    "officialFileName": "GS3087T-PRO_V1.18.exe"
+  },
+  {
+    "productId": 591,
+    "productName": "GS3108T-PRO",
+    "v": "1.18",
+    "file_name": "GS3108T-PRO_V1.18.exe",
+    "log": "升级日志",
+    "officialFileName": "GS3108T-PRO_V1.18.exe"
+  },
+  {
+    "productId": 591,
+    "productName": "GS3104T PRO",
+    "v": "1.15",
+    "file_name": "GS3104T-PRO_V1.15.exe",
+    "log": "升级日志",
+    "officialFileName": "GS3104T-PRO_V1.15.exe"
+  },
+  {
+    "productId": 32784,
+    "productName": "GS3108T",
+    "v": "1.27",
+    "file_name": "GS3108T_V1.27.exe",
+    "isHex": false,
+    "officialFileName": "GS3108T_V1.27.exe"
+  },
+  {
+    "productId": 65274,
+    "productName": "GS3108T",
+    "v": "1.27",
+    "file_name": "GS3108T_V1.27.exe",
+    "isHex": false,
+    "officialFileName": "GS3108T_V1.27.exe"
+  },
+  {
+    "productId": 32778,
+    "productName": "GS3075T",
+    "v": "1.10",
+    "file_name": "GS3075T_V1.10.exe",
+    "officialFileName": "GS3075T_V1.10.exe"
+  },
+  {
+    "productId": 32954,
+    "productName": "G64-MAG",
+    "v": "1.20",
+    "file_name": "G64-MAG_V1.20.exe",
+    "officialFileName": "G64-MAG_V1.20.exe"
+  },
+  {
+    "productId": 32954,
+    "productName": "G68-MAG",
+    "v": "1.21",
+    "file_name": "G68-MAG_V1.21.exe",
+    "officialFileName": "G68-MAG_V1.21.exe"
+  }
+]
