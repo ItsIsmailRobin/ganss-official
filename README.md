@@ -36,7 +36,7 @@ Taken from the live mirror with a keyboard connected over USB (wired connection 
 | **Lighting** | **Advanced keys** |
 | ![GANSS web driver RGB lighting settings](docs/screenshots/lighting.png) | ![GANSS web driver advanced keys SOCD](docs/screenshots/advanced-keys.png) |
 
-<p align="center"><img src="docs/screenshots/badge.png" width="360" alt="Community mirror by Revenger badge"><br><sub>The only visible change: a small badge in the bottom-right corner. Click **Revenger** to open this repo.</sub></p>
+<p align="center"><img src="docs/screenshots/badge.png" width="360" alt="Community mirror by Revenger badge"><br><sub>The only visible change: a small badge in the bottom-right corner. Click <b>Revenger</b> to open this repo.</sub></p>
 
 ## Supported models
 
