@@ -16,7 +16,7 @@
 
 > [!NOTE]
 > This is an **unofficial community mirror**. It is not made, endorsed or supported by GANSS.
-> The driver code is GANSS's own. Added on top: the favicon, page title/search tags, a small corner badge, and [three small fixes](#fixes-over-the-official-driver) so the keyboard is remembered.
+> The driver code is GANSS's own. Added on top: the favicon, page title/search tags, a small corner badge, and [a few small fixes](#fixes-over-the-official-driver) so the keyboard is remembered.
 > For warranty or official support, use [ganss.driveall.cn](https://ganss.driveall.cn) or contact GANSS.
 
 ---
@@ -36,7 +36,7 @@ Taken from the live mirror with a keyboard connected over USB (wired connection 
 | **Lighting** | **Advanced keys** |
 | ![GANSS web driver RGB lighting settings](docs/screenshots/lighting.png) | ![GANSS web driver advanced keys SOCD](docs/screenshots/advanced-keys.png) |
 
-<p align="center"><img src="docs/screenshots/badge.png" width="360" alt="Community mirror by Revenger badge"><br><sub>The only visible change: a small glass badge in the bottom-right corner (hover for details).</sub></p>
+<p align="center"><img src="docs/screenshots/badge.png" width="360" alt="Community mirror by Revenger badge"><br><sub>The only visible change: a small badge in the bottom-right corner. Click **Revenger** to open this repo.</sub></p>
 
 ## Supported models
 
@@ -80,6 +80,7 @@ Applied by [`tools/patch_site.py`](tools/patch_site.py) after every sync:
 1. **Keyboard is no longer forgotten.** When a few packets time out, the official code removes the browser's USB permission and sends you back to the device list, so you have to add the keyboard again. The mirror only closes the connection; click the keyboard again to reconnect.
 2. **More patient with a busy keyboard.** Each packet waits 800 ms (was 500 ms) and retries 5 times (was 3).
 3. **Auto-reconnect on load.** Any GANSS keyboard the browser already allowed reconnects on page load, even if the saved "last device" was cleared.
+4. **Light mode by default.** First-time visitors get the light theme; a theme picked in Settings is kept.
 
 ## Firmware
 

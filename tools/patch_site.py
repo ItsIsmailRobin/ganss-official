@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 SITE_URL = "https://ganss-official.vercel.app/"
+REPO_URL = "https://github.com/ItsIsmailRobin/ganss-official"
 TITLE = "GANSS Web Driver – Community Mirror"
 DESCRIPTION = (
     "Unofficial community mirror of the GANSS web driver (ganss.driveall.cn). "
@@ -44,22 +45,26 @@ HEAD = f"""{HEAD_START}
 BADGE = f"""{BODY_START}
     <style>
       #mirror-badge{{position:fixed;right:12px;bottom:10px;z-index:2147483000;display:flex;align-items:center;gap:7px;
-        padding:5px 12px;border-radius:999px;background:rgba(32,32,38,.82);color:#e9e9ee;
-        border:0.5px solid rgba(255,255,255,.12);box-shadow:0 2px 10px rgba(0,0,0,.28);
+        padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.86);color:#2c2c2c;
+        border:0.5px solid rgba(0,0,0,.1);box-shadow:0 2px 10px rgba(0,0,0,.08);
         -webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);
         font:500 11px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.2px;white-space:nowrap;
-        opacity:.85;transition:opacity .2s,border-color .2s;user-select:none;cursor:default}}
-      #mirror-badge:hover,#mirror-badge:focus-visible{{opacity:1;border-color:rgba(255,106,10,.45);outline:none}}
+        opacity:.9;transition:opacity .2s,border-color .2s;user-select:none;cursor:default}}
+      html.dark #mirror-badge{{background:rgba(32,32,38,.82);color:#e9e9ee;border-color:rgba(255,255,255,.12);box-shadow:0 2px 10px rgba(0,0,0,.28)}}
+      #mirror-badge:hover,#mirror-badge:focus-within{{opacity:1;border-color:rgba(255,106,10,.45)}}
       #mirror-badge .mb-dot{{width:6px;height:6px;border-radius:50%;background:#FF6A0A;flex:none}}
       #mirror-badge .mb-sep{{opacity:.4}}
-      #mirror-badge b{{color:#FF6A0A;font-weight:600}}
+      #mirror-badge a{{color:#FF6A0A;font-weight:600;text-decoration:none;cursor:pointer;border-radius:4px}}
+      #mirror-badge a:hover{{text-decoration:underline;text-underline-offset:2px}}
+      #mirror-badge a:focus-visible{{outline:2px solid #FF6A0A;outline-offset:2px}}
       #mirror-badge .mb-more{{max-width:0;overflow:hidden;opacity:0;transition:max-width .3s ease,opacity .2s}}
-      #mirror-badge:hover .mb-more,#mirror-badge:focus-visible .mb-more{{max-width:260px;opacity:.6}}
+      #mirror-badge:hover .mb-more,#mirror-badge:focus-within .mb-more{{max-width:260px;opacity:.6}}
       @media print{{#mirror-badge{{display:none}}}}
     </style>
-    <div id="mirror-badge" tabindex="0" role="note" aria-label="Community mirror by Revenger. Not affiliated with GANSS."
+    <div id="mirror-badge" role="note"
       title="Unofficial community mirror, made in case official support ever ends. Not affiliated with GANSS.">
-      <span class="mb-dot" aria-hidden="true"></span>Community mirror <span class="mb-sep">·</span> <b>Revenger</b><span class="mb-more">&nbsp;· not affiliated with GANSS</span>
+      <span class="mb-dot" aria-hidden="true"></span>Community Mirror <span class="mb-sep">·</span>
+      <a href="{REPO_URL}" target="_blank" rel="noopener" aria-label="Revenger – open the GitHub repository">Revenger</a><span class="mb-more">&nbsp;· not affiliated with GANSS</span>
     </div>
     {BODY_END}"""
 
@@ -105,6 +110,14 @@ ASSET_FIXES = [
         "find": r"(\],)(\w+)=!1(;function \w+\(\w+\)\{var \w+,\w+;\w+\.value=\{productName:)",
         "repl": r"\1\2=!0\3",
         "done": r"\],\w+=!0;function \w+\(\w+\)\{var \w+,\w+;\w+\.value=\{productName:",
+    },
+    {
+        # First visit opens in light mode (the official default follows the OS).
+        # A theme the visitor picked in Settings is kept.
+        "name": "light mode by default",
+        "find": r'(storageKey:"theme",valueDark:"dark",valueLight:"light",initialValue:)"auto"',
+        "repl": r'\1"light"',
+        "done": r'storageKey:"theme",valueDark:"dark",valueLight:"light",initialValue:"light"',
     },
 ]
 
