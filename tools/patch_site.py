@@ -54,8 +54,20 @@ ICONS = {
 }
 
 
+HEADER_ICONS = {
+    # Same plug and charging icons as Ganss WebDriver.
+    r"i-carbon\:usb": ("0 0 24 24", '<path d="M9 2v4M15 2v4"/><path d="M6 6h12v5a6 6 0 0 1-12 0z"/><path d="M12 17v5"/>', "1.15em"),
+    r"i-carbon\:battery-charging": ("0 0 28 24", '<rect x="2" y="6" width="21" height="12" rx="2.5"/><path d="M26 10.5v3"/><path d="M13.5 8.5l-3 4h4l-3 4"/>', "1.35em"),
+}
+
+
 def icon_css() -> str:
     rules = []
+    for cls, (box, inner, size) in HEADER_ICONS.items():
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{box}" fill="none" stroke="#000" '
+               f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{inner}</svg>')
+        url = "data:image/svg+xml," + urllib.parse.quote(svg)
+        rules.append(f'.n-layout-sider i.{cls}{{--un-icon:url("{url}");font-size:{size}!important;width:{"1.17em" if "28" in box else "1em"}}}')
     for cls, (color, inner) in ICONS.items():
         svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" '
                f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{inner}</svg>')
@@ -110,8 +122,15 @@ BADGE = f"""{BODY_START}
       #mirror-badge .mb-sep{{opacity:.4;margin:0 6px}}
       #mirror-badge a,#mirror-badge a:hover{{color:#FF6A0A;font-weight:600;text-decoration:none;cursor:pointer;border-radius:4px}}
       #mirror-badge a:focus-visible{{outline:2px solid #FF6A0A;outline-offset:2px}}
+      #mirror-disc{{margin-left:10px;height:26px;padding:0 11px;border-radius:99px;background:#fff;color:#1c140e;
+        border:1px solid #f2e2d4;font:600 12px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;
+        white-space:nowrap;transition:border-color .15s,color .15s}}
+      #mirror-disc:hover,#mirror-disc:focus-visible{{border-color:#FF6A0A;color:#FF6A0A;outline:none}}
+      html.dark #mirror-disc{{background:transparent;color:#e9e9ee;border-color:rgba(255,255,255,.18)}}
+      html.dark #mirror-disc:hover{{border-color:#FF6A0A;color:#FF6A0A}}
+      #mirror-badge .mb-visits[hidden]{{display:none}}
       #mirror-badge .mb-more{{display:inline-flex;max-width:0;overflow:hidden;opacity:0;transition:max-width .3s ease,opacity .2s}}
-      #mirror-badge:hover .mb-more,#mirror-badge:focus-within .mb-more{{max-width:260px;opacity:.6}}
+      #mirror-badge:hover .mb-more,#mirror-badge:focus-within .mb-more{{max-width:360px;opacity:.6}}
       @media print{{#mirror-badge{{display:none}}}}
       .n-layout-scroll-container.min-h-screen.auto-bg-600,.n-layout-scroll-container.scrollbar{{padding-bottom:64px}}
       .n-layout-scroll-container :is(.scrollbar,.scrollbar-y,.overflow-auto,.overflow-y-auto){{padding-bottom:32px}}
@@ -127,7 +146,7 @@ BADGE = f"""{BODY_START}
       @media (prefers-reduced-motion:reduce){{.n-spin-content>.n-layout,.n-layout-scroll-container.min-h-screen.auto-bg-600>*{{animation:none}}}}
     </style>
     <div id="mirror-badge" role="note" aria-label="Community Mirror by Revenger, not affiliated with GANSS">
-      <span class="mb-dot" aria-hidden="true"></span>Community Mirror<span class="mb-more"><span class="mb-sep">·</span>not affiliated with GANSS</span><span class="mb-sep">·</span><a href="{REPO_URL}" target="_blank" rel="noopener">Revenger</a>
+      <span class="mb-dot" aria-hidden="true"></span>Community Mirror<span class="mb-more"><span class="mb-sep">·</span>not affiliated with GANSS<span class="mb-visits" id="mirror-visits" hidden><span class="mb-sep">·</span><span id="mirror-visits-n"></span></span></span><span class="mb-sep">·</span><a href="{REPO_URL}" target="_blank" rel="noopener">Revenger</a>
     </div>
     <script>
       (function () {{
@@ -145,10 +164,40 @@ BADGE = f"""{BODY_START}
           main.style.setProperty("--mirror-kb-l", Math.max(16, Math.round(k.left - r.left)) + "px");
           main.classList.add("mirror-fit");
         }}
+        // Disconnect button next to "Wired Connection": closes the keyboard and goes home.
+        function addDisconnect() {{
+          var usb = document.querySelector('.n-layout-sider i[class*="i-carbon:usb"]');
+          if (!usb || document.getElementById("mirror-disc")) return;
+          var row = usb.parentElement;
+          var b = document.createElement("button");
+          b.id = "mirror-disc"; b.type = "button"; b.textContent = "Disconnect";
+          b.addEventListener("click", function () {{
+            var go = function () {{ location.href = "/"; }};
+            if (!navigator.hid) return go();
+            navigator.hid.getDevices().then(function (list) {{
+              return Promise.all(list.map(function (d) {{ return d.opened ? d.close() : null; }}));
+            }}).then(go, go);
+          }});
+          row.appendChild(b);
+        }}
         var queued = 0;
-        function later() {{ if (!queued) queued = requestAnimationFrame(function () {{ queued = 0; fit(); }}); }}
+        function later() {{ if (!queued) queued = requestAnimationFrame(function () {{ queued = 0; fit(); addDisconnect(); }}); }}
         new MutationObserver(later).observe(document.documentElement, {{ childList: true, subtree: true }});
         addEventListener("resize", later);
+
+        // Lifetime visits: each browser is counted once.
+        var api = "https://abacus.jasoncameron.dev/", key = "ganss-official.vercel.app/visits", seen = false;
+        try {{ seen = localStorage.getItem("mirror-visited") === "1"; }} catch (e) {{}}
+        fetch(api + (seen ? "get/" : "hit/") + key, {{ cache: "no-store" }})
+          .then(function (r) {{ if (!r.ok) throw r; return r.json(); }})
+          .then(function (d) {{
+            var n = Number(d && d.value);
+            if (!isFinite(n) || n < 1) return;
+            try {{ localStorage.setItem("mirror-visited", "1"); }} catch (e) {{}}
+            document.getElementById("mirror-visits-n").textContent = n.toLocaleString("en-US") + (n === 1 ? " Visit" : " Visits");
+            document.getElementById("mirror-visits").hidden = false;
+          }})
+          .catch(function () {{}});
       }})();
     </script>
     {BODY_END}"""
