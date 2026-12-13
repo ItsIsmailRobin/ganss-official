@@ -28,9 +28,15 @@ This repo keeps a full copy online at **[ganss-official.vercel.app](https://gans
 
 ## Screenshots
 
-| Device page | Corner badge |
+Taken from the live mirror with a keyboard connected over USB (wired connection shown in the top-left corner).
+
+| Device list | Custom keys |
 | --- | --- |
-| ![GANSS web driver device page](docs/screenshots/home.png) | ![Community mirror badge](docs/screenshots/badge.png) |
+| ![GANSS web driver device list](docs/screenshots/home.png) | ![GANSS web driver custom keys remapping](docs/screenshots/custom-keys.png) |
+| **Lighting** | **Advanced keys** |
+| ![GANSS web driver RGB lighting settings](docs/screenshots/lighting.png) | ![GANSS web driver advanced keys SOCD](docs/screenshots/advanced-keys.png) |
+
+<p align="center"><img src="docs/screenshots/badge.png" width="360" alt="Community mirror by Revenger badge"><br><sub>The only visible change: a small badge in the bottom-right corner.</sub></p>
 
 ## Supported models
 
