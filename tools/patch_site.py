@@ -44,7 +44,7 @@ HEAD = f"""{HEAD_START}
 
 BADGE = f"""{BODY_START}
     <style>
-      #mirror-badge{{position:fixed;right:12px;bottom:10px;z-index:2147483000;display:flex;align-items:center;gap:7px;
+      #mirror-badge{{position:fixed;right:12px;bottom:10px;z-index:2147483000;display:flex;align-items:center;gap:0;
         padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.86);color:#2c2c2c;
         border:0.5px solid rgba(0,0,0,.1);box-shadow:0 2px 10px rgba(0,0,0,.08);
         -webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);
@@ -52,12 +52,11 @@ BADGE = f"""{BODY_START}
         opacity:.9;transition:opacity .2s,border-color .2s;user-select:none;cursor:default}}
       html.dark #mirror-badge{{background:rgba(32,32,38,.82);color:#e9e9ee;border-color:rgba(255,255,255,.12);box-shadow:0 2px 10px rgba(0,0,0,.28)}}
       #mirror-badge:hover,#mirror-badge:focus-within{{opacity:1;border-color:rgba(255,106,10,.45)}}
-      #mirror-badge .mb-dot{{width:6px;height:6px;border-radius:50%;background:#FF6A0A;flex:none}}
-      #mirror-badge .mb-sep{{opacity:.4}}
-      #mirror-badge a{{color:#FF6A0A;font-weight:600;text-decoration:none;cursor:pointer;border-radius:4px}}
-      #mirror-badge a:hover{{text-decoration:underline;text-underline-offset:2px}}
+      #mirror-badge .mb-dot{{width:6px;height:6px;border-radius:50%;background:#FF6A0A;flex:none;margin-right:7px}}
+      #mirror-badge .mb-sep{{opacity:.4;margin:0 6px}}
+      #mirror-badge a,#mirror-badge a:hover{{color:#FF6A0A;font-weight:600;text-decoration:none;cursor:pointer;border-radius:4px}}
       #mirror-badge a:focus-visible{{outline:2px solid #FF6A0A;outline-offset:2px}}
-      #mirror-badge .mb-more{{max-width:0;overflow:hidden;opacity:0;transition:max-width .3s ease,opacity .2s}}
+      #mirror-badge .mb-more{{display:inline-flex;max-width:0;overflow:hidden;opacity:0;transition:max-width .3s ease,opacity .2s}}
       #mirror-badge:hover .mb-more,#mirror-badge:focus-within .mb-more{{max-width:260px;opacity:.6}}
       @media print{{#mirror-badge{{display:none}}}}
       .n-layout-scroll-container.min-h-screen.auto-bg-600{{padding-bottom:64px}}
@@ -65,10 +64,8 @@ BADGE = f"""{BODY_START}
       .n-spin-content>.n-layout,.n-layout-scroll-container.min-h-screen.auto-bg-600>*{{animation:mirror-fade .22s ease-out both}}
       @media (prefers-reduced-motion:reduce){{.n-spin-content>.n-layout,.n-layout-scroll-container.min-h-screen.auto-bg-600>*{{animation:none}}}}
     </style>
-    <div id="mirror-badge" role="note"
-      title="Unofficial community mirror, made in case official support ever ends. Not affiliated with GANSS.">
-      <span class="mb-dot" aria-hidden="true"></span>Community Mirror <span class="mb-sep">·</span>
-      <a href="{REPO_URL}" target="_blank" rel="noopener" aria-label="Revenger – open the GitHub repository">Revenger</a><span class="mb-more">&nbsp;· not affiliated with GANSS</span>
+    <div id="mirror-badge" role="note" aria-label="Community Mirror by Revenger, not affiliated with GANSS">
+      <span class="mb-dot" aria-hidden="true"></span>Community Mirror<span class="mb-more"><span class="mb-sep">·</span>not affiliated with GANSS</span><span class="mb-sep">·</span><a href="{REPO_URL}" target="_blank" rel="noopener">Revenger</a>
     </div>
     {BODY_END}"""
 
