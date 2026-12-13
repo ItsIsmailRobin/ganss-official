@@ -207,30 +207,99 @@ def strip(html: str, start: str, end: str) -> str:
     return re.sub(re.escape(start) + r".*?" + re.escape(end) + r"\n[ \t]*", "", html, flags=re.S)
 
 
+LOGO_SVG = (
+    '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4.5" y="15.5" width="55" height="33" rx="8" fill="none" '
+    'stroke="#FF6A0A" stroke-width="5"/><g fill="#FF6A0A"><rect x="14" y="23" width="6" height="6" rx="1.5"/>'
+    '<rect x="24" y="23" width="6" height="6" rx="1.5"/><rect x="34" y="23" width="6" height="6" rx="1.5"/>'
+    '<rect x="44" y="23" width="6" height="6" rx="1.5"/><rect x="19" y="35" width="26" height="5" rx="2.5"/></g></svg>'
+)
+
+
+GITHUB_SVG = (
+    '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 '
+    '5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52'
+    '-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59'
+    '.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82'
+    '.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 '
+    '0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>'
+)
+
+
 def seo_content(names: list[str]) -> str:
+    """Splash screen shown for 5 s on every load (0.5 s fade in, 0.5 s fade out).
+    It also carries the page's readable text for search engines."""
     e = htmlmod.escape
-    items = "".join(f"<li>GANSS {e(n)} driver</li>" for n in names)
+    chips = "".join(f"<li>{e(n)}</li>" for n in names)
     return f"""{APP_START}
-      <main style="max-width:720px;margin:48px auto;padding:0 20px;font:15px/1.6 system-ui,sans-serif;color:#2c2c2c">
-        <h1 style="font-size:24px">GANSS Web Driver – Community Mirror · Revenger</h1>
-        <p>Configure any GANSS keyboard in Chrome or Edge over USB: key remapping, RGB lighting, macros (shortcut commands),
-        advanced keys such as rapid trigger, DKS and SOCD, the TFT screen, profiles and firmware updates. This is the official GANSS
-        web driver from ganss.driveall.cn, mirrored by Revenger for the community in case official support ever ends.
-        Not affiliated with GANSS.</p>
-        <h2 style="font-size:18px">Supported GANSS keyboards</h2>
-        <ul>{items}<li>and every other model the official GANSS driver supports</li></ul>
-        <h2 style="font-size:18px">GANSS firmware download</h2>
-        <p>Firmware for all GANSS models is backed up at <a href="{REPO_URL}/tree/main/firmware">the firmware archive</a>.
-        Source and docs: <a href="{REPO_URL}">github.com/ItsIsmailRobin/ganss-official</a>.</p>
+    <style>
+      #mirror-splash{{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;
+        padding:24px;overflow:hidden;color:#fff;font:400 15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+        background:radial-gradient(1200px 600px at 15% 10%,rgba(255,255,255,.18),transparent 60%),
+          radial-gradient(900px 500px at 90% 100%,rgba(140,40,0,.35),transparent 60%),
+          linear-gradient(135deg,#ff8a2a 0%,#ff6a0a 45%,#f25400 100%);
+        animation:mirror-splash 5s ease forwards}}
+      @keyframes mirror-splash{{0%{{opacity:0}}10%{{opacity:1}}90%{{opacity:1}}100%{{opacity:0;visibility:hidden}}}}
+      #mirror-splash .ms-card{{width:min(580px,100%);text-align:center;animation:mirror-rise .6s cubic-bezier(.2,.8,.2,1) both}}
+      @keyframes mirror-rise{{from{{transform:translateY(14px) scale(.98)}}to{{transform:none}}}}
+      #mirror-splash .ms-logo{{width:84px;height:84px;margin:0 auto 18px;padding:15px;border-radius:24px;background:#fff;
+        box-shadow:0 18px 40px -16px rgba(120,30,0,.55),0 0 0 6px rgba(255,255,255,.14);animation:mirror-pulse 2s ease-in-out infinite}}
+      @keyframes mirror-pulse{{0%,100%{{box-shadow:0 18px 40px -16px rgba(120,30,0,.55),0 0 0 6px rgba(255,255,255,.14)}}
+        50%{{box-shadow:0 18px 40px -16px rgba(120,30,0,.55),0 0 0 12px rgba(255,255,255,.06)}}}}
+      #mirror-splash .ms-logo svg{{width:100%;height:100%;display:block}}
+      #mirror-splash h1{{margin:0;font-size:34px;line-height:1.15;font-weight:800;letter-spacing:-.6px;text-shadow:0 2px 14px rgba(120,30,0,.25)}}
+      #mirror-splash .ms-sub{{display:inline-block;margin:10px 0 0;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:600;
+        background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28)}}
+      #mirror-splash .ms-desc{{margin:16px auto 0;max-width:480px;font-size:14px;color:rgba(255,255,255,.88)}}
+      #mirror-splash h2{{margin:22px 0 10px;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,.7)}}
+      #mirror-splash ul{{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}}
+      #mirror-splash li{{padding:4px 11px;border-radius:99px;font-size:12px;font-weight:600;background:rgba(255,255,255,.14);
+        border:1px solid rgba(255,255,255,.24)}}
+      #mirror-splash .ms-bar{{height:4px;width:200px;margin:26px auto 0;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}}
+      #mirror-splash .ms-bar i{{display:block;height:100%;width:100%;background:#fff;border-radius:inherit;transform-origin:left;
+        animation:mirror-load 4.5s cubic-bezier(.4,0,.2,1) forwards}}
+      @keyframes mirror-load{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}
+      #mirror-splash .ms-actions{{display:flex;justify-content:center;gap:8px;margin:22px 0 0;flex-wrap:wrap}}
+      #mirror-splash .ms-btn{{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:99px;
+        font-size:13px;font-weight:600;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}}
+      #mirror-splash .ms-btn svg{{width:18px;height:18px;flex:none}}
+      #mirror-splash .ms-gh{{background:#fff;color:#1c140e;box-shadow:0 8px 20px -10px rgba(120,30,0,.6)}}
+      #mirror-splash .ms-gh:hover{{transform:translateY(-1px);box-shadow:0 12px 24px -10px rgba(120,30,0,.7)}}
+      #mirror-splash .ms-fw{{color:#fff;border:1px solid rgba(255,255,255,.45)}}
+      #mirror-splash .ms-fw:hover{{background:rgba(255,255,255,.14)}}
+      #mirror-splash .ms-btn:active{{transform:translateY(0) scale(.98)}}
+      #mirror-splash .ms-btn:focus-visible{{outline:2px solid #fff;outline-offset:3px}}
+      #mirror-splash .ms-foot{{margin:16px 0 0;font-size:12px;color:rgba(255,255,255,.7)}}
+      @media (prefers-reduced-motion:reduce){{#mirror-splash .ms-card,#mirror-splash .ms-bar i,#mirror-splash .ms-logo{{animation:none}}}}
+    </style>
+    <div id="mirror-splash" role="status" aria-label="Loading GANSS Web Driver">
+      <main class="ms-card">
+        <div class="ms-logo">{LOGO_SVG}</div>
+        <h1>GANSS Web Driver</h1>
+        <p class="ms-sub">Community Mirror · Revenger</p>
+        <p class="ms-desc">Configure any GANSS keyboard in Chrome or Edge over USB: key remapping, RGB lighting,
+        macros, advanced keys like rapid trigger, DKS and SOCD, the TFT screen, profiles and firmware updates.</p>
+        <h2>Supported GANSS keyboards</h2>
+        <ul>{chips}<li>All other GANSS models</li></ul>
+        <div class="ms-bar" aria-hidden="true"><i></i></div>
+        <div class="ms-actions">
+          <a class="ms-btn ms-gh" href="{REPO_URL}" target="_blank" rel="noopener">{GITHUB_SVG}View on GitHub</a>
+          <a class="ms-btn ms-fw" href="{REPO_URL}/tree/main/firmware" target="_blank" rel="noopener">GANSS firmware download</a>
+        </div>
+        <p class="ms-foot">Not affiliated with GANSS</p>
         <noscript><p>Turn on JavaScript to use the GANSS driver.</p></noscript>
       </main>
-      {APP_END}"""
+    </div>
+    <script>
+      setTimeout(function () {{ var s = document.getElementById("mirror-splash"); if (s) s.remove(); }}, 5000);
+    </script>
+    {APP_END}"""
 
 
 def patch(html: str, root: Path = Path(".")) -> str:
     html = strip(strip(html, HEAD_START, HEAD_END), BODY_START, BODY_END)
-    html = re.sub(re.escape(APP_START) + r".*?" + re.escape(APP_END), "", html, flags=re.S)
-    html = re.sub(r'<div id="app">\s*</div>', f'<div id="app">\n      {seo_content(models(root))}\n    </div>', html, count=1)
+    html = re.sub(r"\s*" + re.escape(APP_START) + r".*?" + re.escape(APP_END), "", html, flags=re.S)
+    html = re.sub(r'<div id="app">\s*</div>', '<div id="app"></div>', html, count=1)
+    html = re.sub(r"<body([^>]*)>", lambda m: f"<body{m.group(1)}>\n    {seo_content(models(root))}", html, count=1)
     html = re.sub(r'\s*<link rel="icon"[^>]*>', "", html)
     html = re.sub(r"<title>.*?</title>", f"<title>{TITLE}</title>", html, count=1, flags=re.S)
     if "</head>" not in html or "</body>" not in html:
