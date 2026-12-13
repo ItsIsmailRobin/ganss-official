@@ -60,6 +60,10 @@ BADGE = f"""{BODY_START}
       #mirror-badge .mb-more{{max-width:0;overflow:hidden;opacity:0;transition:max-width .3s ease,opacity .2s}}
       #mirror-badge:hover .mb-more,#mirror-badge:focus-within .mb-more{{max-width:260px;opacity:.6}}
       @media print{{#mirror-badge{{display:none}}}}
+      .n-layout-scroll-container.min-h-screen.auto-bg-600{{padding-bottom:64px}}
+      @keyframes mirror-fade{{from{{opacity:0}}to{{opacity:1}}}}
+      .n-spin-content>.n-layout,.n-layout-scroll-container.min-h-screen.auto-bg-600>*{{animation:mirror-fade .22s ease-out both}}
+      @media (prefers-reduced-motion:reduce){{.n-spin-content>.n-layout,.n-layout-scroll-container.min-h-screen.auto-bg-600>*{{animation:none}}}}
     </style>
     <div id="mirror-badge" role="note"
       title="Unofficial community mirror, made in case official support ever ends. Not affiliated with GANSS.">
@@ -112,6 +116,15 @@ ASSET_FIXES = [
         "repl": r'\1"light"',
         "done": r'storageKey:"theme",valueDark:"dark",valueLight:"light",initialValue:"light"',
     },
+    {
+        # Skip the full-page spinner and Cancel button while a keyboard opens;
+        # the page fades in when it is ready instead.
+        "name": "no loading overlay",
+        "find": r'(\{show:)\w+\(\w+\)(\},\{description:\w+\(\(\)=>\[\w+\(\w+,\{quaternary:"",type:"primary",onClick)',
+        "repl": r"\1!1\2",
+        "done": r'\{show:!1\},\{description:\w+\(\(\)=>\[\w+\(\w+,\{quaternary:"",type:"primary",onClick',
+        "multi": True,
+    },
 ]
 
 
@@ -120,11 +133,13 @@ def patch_assets(assets: Path) -> bool:
     files = {p: p.read_text(encoding="utf-8") for p in sorted(assets.glob("*.js"))}
     ok = True
     for fix in ASSET_FIXES:
-        hits = [p for p, s in files.items() if len(re.findall(fix["find"], s)) == 1]
-        if len(hits) == 1:
-            files[hits[0]] = re.sub(fix["find"], fix["repl"], files[hits[0]], count=1)
-            hits[0].write_text(files[hits[0]], encoding="utf-8")
-            print(f"fixed: {fix['name']} ({hits[0].name})")
+        multi = fix.get("multi", False)
+        hits = [p for p, s in files.items() if (len(re.findall(fix["find"], s)) >= 1 if multi else len(re.findall(fix["find"], s)) == 1)]
+        if hits and (multi or len(hits) == 1):
+            for hit in hits:
+                files[hit] = re.sub(fix["find"], fix["repl"], files[hit], count=0 if multi else 1)
+                hit.write_text(files[hit], encoding="utf-8")
+            print(f"fixed: {fix['name']} ({', '.join(h.name for h in hits)})")
         elif any(re.search(fix["done"], s) for s in files.values()):
             print(f"already fixed: {fix['name']}")
         else:

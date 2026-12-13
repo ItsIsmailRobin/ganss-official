@@ -50,6 +50,10 @@
       #mirror-badge .mb-more{max-width:0;overflow:hidden;opacity:0;transition:max-width .3s ease,opacity .2s}
       #mirror-badge:hover .mb-more,#mirror-badge:focus-within .mb-more{max-width:260px;opacity:.6}
       @media print{#mirror-badge{display:none}}
+      .n-layout-scroll-container.min-h-screen.auto-bg-600{padding-bottom:64px}
+      @keyframes mirror-fade{from{opacity:0}to{opacity:1}}
+      .n-spin-content>.n-layout,.n-layout-scroll-container.min-h-screen.auto-bg-600>*{animation:mirror-fade .22s ease-out both}
+      @media (prefers-reduced-motion:reduce){.n-spin-content>.n-layout,.n-layout-scroll-container.min-h-screen.auto-bg-600>*{animation:none}}
     </style>
     <div id="mirror-badge" role="note"
       title="Unofficial community mirror, made in case official support ever ends. Not affiliated with GANSS.">
