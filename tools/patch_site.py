@@ -197,6 +197,29 @@ ASSET_FIXES = [
         "done": r'"i-svg:macro-icon","i-material-symbols:event-repeat-sharp"',
         "multi": True,
     },
+    {
+        # Load GANSS's logo, keyboard pictures and presets from this site (/remote/...).
+        # tools/mirror_remote.py stores copies; vercel.json forwards the rest to GANSS.
+        "name": "local copy of static.driveall.cn",
+        "find": r"https://static\.driveall\.cn/static/",
+        "repl": r"/remote/static/",
+        "done": r"`/remote/static/",
+        "multi": True,
+    },
+    {
+        "name": "local copy of config.driveall.cn",
+        "find": r"`https://config\.driveall\.cn(\$\{|/suppliers/)",
+        "repl": r"`/remote/config\1",
+        "done": r"`/remote/config(\$\{|/suppliers/)",
+        "multi": True,
+    },
+    {
+        "name": "local copy of the GANSS logo",
+        "find": r'"https://cp\.driveall\.cn/logo/ganss/logo\.png"',
+        "repl": r'"/remote/cp/logo/ganss/logo.png"',
+        "done": r'"/remote/cp/logo/ganss/logo\.png"',
+        "multi": True,
+    },
 ]
 
 

@@ -7,7 +7,7 @@
 **A Working Backup of the Official GANSS Web Driver (ganss.driveall.cn) for All GANSS Keyboard Models, So They Can Still Be Set Up if Official Support Ever Ends.**
 
 [![Live site](https://img.shields.io/badge/Live-ganss--official.vercel.app-FF6A0A?style=for-the-badge&logo=vercel&logoColor=white)](https://ganss-official.vercel.app)
-[![Firmware](https://img.shields.io/badge/Firmware-GS3101T--PRO%20v1.19-333?style=for-the-badge&logo=windows&logoColor=white)](firmware/)
+[![Firmware](https://img.shields.io/badge/Firmware-Latest-333?style=for-the-badge&logo=windows&logoColor=white)](firmware/)
 [![Sync](https://img.shields.io/badge/Synced-monthly-2ea44f?style=for-the-badge&logo=githubactions&logoColor=white)](.github/workflows/sync-official.yml)
 
 **[Open the Driver →](https://ganss-official.vercel.app)**
@@ -94,8 +94,9 @@ A GitHub Action ([`sync-official.yml`](.github/workflows/sync-official.yml)) run
 
 1. [`tools/mirror_official.py`](tools/mirror_official.py) downloads the current official site and every JS/CSS chunk it uses.
 2. [`tools/mirror_firmware.py`](tools/mirror_firmware.py) downloads every firmware file listed by the official site, for all models.
-3. [`tools/patch_site.py`](tools/patch_site.py) re-applies the favicon, search tags, corner badge and fixes.
-4. Changes are committed and Vercel redeploys.
+3. [`tools/mirror_remote.py`](tools/mirror_remote.py) keeps copies of the GANSS logo, keyboard pictures and lighting presets in `remote/`; anything not copied yet is fetched from GANSS while their servers are up.
+4. [`tools/patch_site.py`](tools/patch_site.py) re-applies the favicon, search tags, corner badge and fixes.
+5. Changes are committed and Vercel redeploys.
 
 If the official site is down, nothing is overwritten and the last working copy stays live.
 
@@ -110,6 +111,7 @@ Import this repo into [Vercel](https://vercel.com/new) with **no build command**
 ├── assets/               # official JS, CSS and WASM chunks, unchanged
 ├── favicon.svg / .ico    # mirror favicon
 ├── firmware/             # firmware archive for all models + SHA256SUMS
+├── remote/               # local copies of GANSS logo, keyboard pictures and presets
 ├── update.json           # firmware list used by the driver (points at local copies)
 ├── tools/                # mirror + patch scripts
 ├── docs/                 # screenshots and images for this README

@@ -1,11 +1,23 @@
 {
   "rewrites": [
     {
+      "source": "/remote/cp/:path*",
+      "destination": "https://cp.driveall.cn/:path*"
+    },
+    {
+      "source": "/remote/static/:path*",
+      "destination": "https://static.driveall.cn/static/:path*"
+    },
+    {
+      "source": "/remote/config/:path*",
+      "destination": "https://config.driveall.cn/:path*"
+    },
+    {
       "source": "/:file([^/]+\\.(?:exe|bin|hex|zip))",
       "destination": "/firmware/:file"
     },
     {
-      "source": "/((?!assets/|gif-lighting/|firmware/|docs/|favicon\\.(?:ico|svg)|robots\\.txt|sitemap\\.xml).*)",
+      "source": "/((?!assets/|remote/|gif-lighting/|firmware/|docs/|favicon\\.(?:ico|svg)|robots\\.txt|sitemap\\.xml).*)",
       "destination": "/index.html"
     }
   ],
