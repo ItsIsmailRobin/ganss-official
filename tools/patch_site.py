@@ -4,6 +4,7 @@ Swaps the favicon, adds search metadata and the corner disclaimer.
 Safe to run more than once: earlier patches are replaced, not duplicated.
 """
 import html as htmlmod
+import urllib.parse
 import json
 import re
 import sys
@@ -39,6 +40,29 @@ def models(root: Path) -> list[str]:
         return names or DEFAULT_MODELS
     except Exception:
         return DEFAULT_MODELS
+
+# Sidebar menu icons: minimal outline icons, one colour each.
+ICONS = {
+ # class: (color, svg inner)
+ r"i-carbon\:package-text-analysis": ("#FF6A0A", '<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M7.5 14h9"/>'),
+ r"i-carbon\:idea": ("#F5A400", '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/>'),
+ r"i-material-symbols\:event-repeat-sharp": ("#8B5CF6", '<path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z"/>'),
+ r"i-carbon\:gui-management": ("#8B5CF6", '<path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z"/>'),
+ r"i-carbon\:edge-node": ("#10B981", '<path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z"/>'),
+ r"i-carbon\:screen": ("#3B82F6", '<rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M8.5 20h7M12 16v4"/>'),
+ r"i-carbon\:settings": ("#64748B", '<path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/>'),
+}
+
+
+def icon_css() -> str:
+    rules = []
+    for cls, (color, inner) in ICONS.items():
+        svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" '
+               f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{inner}</svg>')
+        url = "data:image/svg+xml," + urllib.parse.quote(svg)
+        rules.append(f'.n-layout-sider .cursor-pointer>i.{cls}{{--un-icon:url("{url}");color:{color};font-size:1.25em}}')
+    return "\n      ".join(rules)
+
 
 HEAD_START, HEAD_END = "<!-- mirror:head -->", "<!-- /mirror:head -->"
 BODY_START, BODY_END = "<!-- mirror:badge -->", "<!-- /mirror:badge -->"
@@ -91,6 +115,13 @@ BADGE = f"""{BODY_START}
       @media print{{#mirror-badge{{display:none}}}}
       .n-layout-scroll-container.min-h-screen.auto-bg-600,.n-layout-scroll-container.scrollbar{{padding-bottom:64px}}
       .n-layout-scroll-container :is(.scrollbar,.scrollbar-y,.overflow-auto,.overflow-y-auto){{padding-bottom:32px}}
+      .mirror-fit .mx-auto.mt-20{{width:var(--mirror-kb-w)!important;max-width:calc(100% - 32px)!important;margin:28px 0 0 var(--mirror-kb-l)!important}}
+      .mirror-fit>.h-90vh{{height:auto!important;min-height:90vh}}
+      .mirror-fit .mx-auto.mt-20.h-60\\%,.mirror-fit .mx-auto.mt-20.h-53\\%{{height:clamp(460px,60vh,700px)!important}}
+      .mirror-fit .flex>.w-1\\/3.pr-4:first-child{{width:42%!important;flex:none}}
+      .mirror-fit .flex>.w-1\\/3.pr-4:first-child~.w-1\\/3{{width:29%!important;flex:none}}
+      .mirror-fit .grid.lg\\:cols-3.cols-2{{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))!important}}
+      {icon_css()}
       @keyframes mirror-fade{{from{{opacity:0}}to{{opacity:1}}}}
       .n-spin-content>.n-layout,.n-layout-scroll-container.min-h-screen.auto-bg-600>*{{animation:mirror-fade .22s ease-out both}}
       @media (prefers-reduced-motion:reduce){{.n-spin-content>.n-layout,.n-layout-scroll-container.min-h-screen.auto-bg-600>*{{animation:none}}}}
@@ -98,6 +129,28 @@ BADGE = f"""{BODY_START}
     <div id="mirror-badge" role="note" aria-label="Community Mirror by Revenger, not affiliated with GANSS">
       <span class="mb-dot" aria-hidden="true"></span>Community Mirror<span class="mb-more"><span class="mb-sep">·</span>not affiliated with GANSS</span><span class="mb-sep">·</span><a href="{REPO_URL}" target="_blank" rel="noopener">Revenger</a>
     </div>
+    <script>
+      (function () {{
+        // Panels under the keyboard take the keyboard's width and left edge.
+        function fit() {{
+          var main = document.querySelector(".n-layout-scroll-container.min-h-screen.auto-bg-600");
+          if (!main) return;
+          var root = main.firstElementChild, kb = null;
+          main.querySelectorAll(".w-fit").forEach(function (e) {{
+            if (!kb && e.className.indexOf("bg-primary") > -1 && e.querySelector(".key-item")) kb = e;
+          }});
+          if (!kb || !root) {{ main.classList.remove("mirror-fit"); return; }}
+          var k = kb.getBoundingClientRect(), r = root.getBoundingClientRect();
+          main.style.setProperty("--mirror-kb-w", Math.round(k.width) + "px");
+          main.style.setProperty("--mirror-kb-l", Math.max(16, Math.round(k.left - r.left)) + "px");
+          main.classList.add("mirror-fit");
+        }}
+        var queued = 0;
+        function later() {{ if (!queued) queued = requestAnimationFrame(function () {{ queued = 0; fit(); }}); }}
+        new MutationObserver(later).observe(document.documentElement, {{ childList: true, subtree: true }});
+        addEventListener("resize", later);
+      }})();
+    </script>
     {BODY_END}"""
 
 

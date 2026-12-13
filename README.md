@@ -78,7 +78,7 @@ Applied by [`tools/patch_site.py`](tools/patch_site.py) after every sync:
 
 1. **Keyboard Is No Longer Forgotten.** When a few packets time out, the official code removes the browser's USB permission and sends you back to the device list, so you have to add the keyboard again. The mirror only closes the connection; click the keyboard again to reconnect.
 2. **Auto-Reconnect on Load.** Any GANSS keyboard the browser already allowed reconnects on page load, even if the saved "last device" was cleared.
-3. **Cleaner, Faster Feel.** Light mode by default for first-time visitors (a theme picked in Settings is kept), no full-screen loading spinner when opening a keyboard (pages fade in instead), and extra space at the bottom so the last row of keys is never cut off.
+3. **Cleaner, Faster Feel.** Panels under the keyboard match its width, lighting effects sit 4–5 per row, the menu has colourful minimal icons, and labels use Title Case. Light mode by default for first-time visitors (a theme picked in Settings is kept), no full-screen loading spinner when opening a keyboard (pages fade in instead), and extra space at the bottom so the last row of keys is never cut off.
 
 ## Firmware
 
