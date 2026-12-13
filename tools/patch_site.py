@@ -11,13 +11,13 @@ SITE_URL = "https://ganss-official.vercel.app/"
 TITLE = "GANSS Web Driver – Community Mirror"
 DESCRIPTION = (
     "Unofficial community mirror of the GANSS web driver (ganss.driveall.cn). "
-    "Configure GANSS keyboards such as the GS3101T-PRO in Chrome or Edge over USB: "
-    "key remapping, RGB lighting, macros, advanced keys and the TFT screen. "
+    "Works with every GANSS keyboard the official driver supports. Configure your keyboard in Chrome "
+    "or Edge over USB: key remapping, RGB lighting, macros, advanced keys and screen. "
     "Not affiliated with GANSS."
 )
 KEYWORDS = (
-    "GANSS, GANSS driver, GANSS web driver, GANSS software, GS3101T-PRO, GS3101T PRO driver, "
-    "GANSS keyboard driver, ganss.driveall.cn, driveall, WebHID keyboard driver, GANSS firmware"
+    "GANSS, GANSS driver, GANSS web driver, GANSS software, GANSS keyboard driver, all GANSS models, "
+    "GS3101T-PRO, GANSS magnetic keyboard, ganss.driveall.cn, driveall, WebHID keyboard driver, GANSS firmware"
 )
 
 HEAD_START, HEAD_END = "<!-- mirror:head -->", "<!-- /mirror:head -->"

@@ -4,7 +4,7 @@
 
 # GANSS Web Driver – Community Mirror
 
-**A working backup of the official GANSS web driver (ganss.driveall.cn), so GANSS keyboards can still be set up if official support ever ends.**
+**A working backup of the official GANSS web driver (ganss.driveall.cn) for all GANSS keyboard models, so they can still be set up if official support ever ends.**
 
 [![Live site](https://img.shields.io/badge/Live-ganss--official.vercel.app-FF6A0A?style=for-the-badge&logo=vercel&logoColor=white)](https://ganss-official.vercel.app)
 [![Firmware](https://img.shields.io/badge/Firmware-GS3101T--PRO%20v1.19-333?style=for-the-badge&logo=windows&logoColor=white)](firmware/)
@@ -23,7 +23,7 @@
 
 ## Why this exists
 
-GANSS keyboards are configured through a web driver that runs in the browser. If that site or its servers ever go offline, owners would lose the only way to remap keys, change lighting or update the screen.
+Every GANSS keyboard model is configured through a web driver that runs in the browser. If that site or its servers ever go offline, owners would lose the only way to remap keys, change lighting or update the screen.
 This repo keeps a full copy online at **[ganss-official.vercel.app](https://ganss-official.vercel.app)**, plus the Windows firmware updater, so the keyboard stays usable.
 
 ## Screenshots
@@ -31,6 +31,11 @@ This repo keeps a full copy online at **[ganss-official.vercel.app](https://gans
 | Device page | Corner badge |
 | --- | --- |
 | ![GANSS web driver device page](docs/screenshots/home.png) | ![Community mirror badge](docs/screenshots/badge.png) |
+
+## Supported models
+
+✅ **All GANSS keyboards** that the official web driver supports work here. It is the same driver, not a cut-down version for one model.
+Just plug your keyboard in and click **Add New Device**.
 
 ## Features
 
@@ -40,7 +45,7 @@ Everything runs locally in the browser over **WebHID**, exactly like the officia
 - 🌈 **Lighting** – RGB effects, brightness, speed, per-key colors, music and GIF lighting
 - ⌨️ **Macros** – record, edit and assign macros
 - ⚡ **Advanced keys** – rapid trigger, DKS, MT, toggle and other magnetic-switch features (on supported models)
-- 🖥️ **TFT screen** – upload pictures and animations to the keyboard screen
+- 🖥️ **Screen** – upload pictures and animations to keyboards with a TFT screen
 - 💾 **Profiles** – switch and manage on-board profiles
 - 🌍 **Languages** – same language options as the official site
 
@@ -63,6 +68,8 @@ npx serve -s .
 Then open <http://localhost:3000> in Chrome or Edge. Any static server with a single-page fallback works.
 
 ## Firmware
+
+Firmware updaters backed up so far (more can be added):
 
 | Model | Version | File | SHA-256 |
 | --- | --- | --- | --- |
@@ -110,7 +117,7 @@ It is a copy of it. The keyboard code is identical, but this site is run by the 
 The driver only talks to your keyboard through the browser's WebHID permission popup, and only after you pick the device. You can compare every file in `assets/` with the official site.
 
 **Which keyboards work?**
-The same ones the official GANSS web driver supports. It was tested with the **GS3101T-PRO**.
+All GANSS models that the official web driver supports. Nothing is limited to one model.
 
 ## Credits
 
@@ -119,4 +126,4 @@ The same ones the official GANSS web driver supports. It was tested with the **G
 
 If GANSS would like this mirror changed or removed, please [open an issue](https://github.com/ItsIsmailRobin/ganss-official/issues).
 
-<sub>Keywords: GANSS driver, GANSS web driver, GANSS software download, GANSS keyboard software, GS3101T-PRO driver, GS3101T PRO firmware, ganss.driveall.cn, driveall, GANSS RGB software, WebHID keyboard configurator.</sub>
+<sub>Keywords: GANSS driver, GANSS all models, GANSS web driver, GANSS software download, GANSS keyboard software, GS3101T-PRO driver, GS3101T PRO firmware, ganss.driveall.cn, driveall, GANSS RGB software, WebHID keyboard configurator.</sub>
