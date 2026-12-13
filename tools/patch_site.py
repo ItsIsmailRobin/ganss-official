@@ -292,7 +292,7 @@ def seo_content(names: list[str]) -> str:
         <div class="ms-bar" aria-hidden="true"><i></i></div>
         <div class="ms-actions">
           <a class="ms-btn ms-gh" href="{REPO_URL}" target="_blank" rel="noopener">{GITHUB_SVG}View on GitHub</a>
-          <a class="ms-btn ms-fw" href="{REPO_URL}/tree/main/firmware" target="_blank" rel="noopener">GANSS firmware download</a>
+          <a class="ms-btn ms-fw" href="{REPO_URL}/tree/main/firmware" target="_blank" rel="noopener">GANSS Firmware Download</a>
         </div>
         <p class="ms-foot">Not affiliated with GANSS</p>
         <p class="ms-visits" id="ms-visits" hidden></p>
