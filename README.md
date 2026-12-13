@@ -16,7 +16,7 @@
 
 > [!NOTE]
 > This is an **Unofficial Community Mirror**. It is not made, endorsed or supported by GANSS.
-> The driver code is GANSS's own. Added on top: the favicon, page title/search tags, a small corner badge, and [4 Small Fixes](#fixes-over-the-official-driver) so the keyboard is remembered.
+> The driver code is GANSS's own. Added on top: the favicon, page title/search tags, a small corner badge, and [3 Small Fixes](#fixes-over-the-official-driver) so the keyboard is remembered.
 > For warranty or official support, use [ganss.driveall.cn](https://ganss.driveall.cn) or contact GANSS.
 
 ---
@@ -77,31 +77,25 @@ Then open <http://localhost:3000> in Chrome or Edge. Any static server with a si
 Applied by [`tools/patch_site.py`](tools/patch_site.py) after every sync:
 
 1. **Keyboard Is No Longer Forgotten.** When a few packets time out, the official code removes the browser's USB permission and sends you back to the device list, so you have to add the keyboard again. The mirror only closes the connection; click the keyboard again to reconnect.
-2. **More Patient With a Busy Keyboard.** Each packet waits 800 ms (was 500 ms) and retries 5 times (was 3).
-3. **Auto-Reconnect on Load.** Any GANSS keyboard the browser already allowed reconnects on page load, even if the saved "last device" was cleared.
-4. **Light Mode by Default.** First-time visitors get the light theme; a theme picked in Settings is kept.
+2. **Auto-Reconnect on Load.** Any GANSS keyboard the browser already allowed reconnects on page load, even if the saved "last device" was cleared.
+3. **Light Mode by Default.** First-time visitors get the light theme; a theme picked in Settings is kept.
 
 ## Firmware
 
-Firmware updaters backed up so far (more can be added):
+📦 **[Firmware Archive →](firmware/README.md)**: every firmware file the official driver offers, for **all GANSS models**, backed up automatically every month. Older versions are kept when GANSS replaces them.
 
-| Model | Version | File | SHA-256 |
-| --- | --- | --- | --- |
-| GS3101T-PRO | v1.19 | [`firmware/GS3101T-PRO_V1.19.exe`](firmware/GS3101T-PRO_V1.19.exe) | `41fb6389bd6cbca39f9f84439ed274c46d6c04c41c3f6a601368ad60e2c518d5` |
+The easiest way to update is inside the driver: connect your keyboard and accept the update prompt. The mirror's `update.json` points at these local copies, so firmware updates keep working even if GANSS's servers go offline.
 
-The official GANSS updater, unchanged. To install: plug the keyboard in by USB, close every browser tab using the driver, then run the `.exe` on Windows. Check the hash first:
-
-```powershell
-Get-FileHash .\GS3101T-PRO_V1.19.exe -Algorithm SHA256
-```
+To install a Windows updater (`.exe`) by hand: plug the keyboard in by USB, close every tab using the driver, then run the file. Hashes are in [`firmware/SHA256SUMS`](firmware/SHA256SUMS).
 
 ## How the Mirror Stays Up to Date
 
 A GitHub Action ([`sync-official.yml`](.github/workflows/sync-official.yml)) runs on the 1st of every month, or any time from **Actions → Sync official driver → Run workflow**:
 
 1. [`tools/mirror_official.py`](tools/mirror_official.py) downloads the current official site and every JS/CSS chunk it uses.
-2. [`tools/patch_site.py`](tools/patch_site.py) re-applies the favicon, search tags and corner badge.
-3. Changes are committed and Vercel redeploys.
+2. [`tools/mirror_firmware.py`](tools/mirror_firmware.py) downloads every firmware file listed by the official site, for all models.
+3. [`tools/patch_site.py`](tools/patch_site.py) re-applies the favicon, search tags, corner badge and fixes.
+4. Changes are committed and Vercel redeploys.
 
 If the official site is down, nothing is overwritten and the last working copy stays live.
 
@@ -115,7 +109,8 @@ Import this repo into [Vercel](https://vercel.com/new) with **no build command**
 ├── index.html            # official app entry (patched: favicon, title, meta, badge)
 ├── assets/               # official JS, CSS and WASM chunks, unchanged
 ├── favicon.svg / .ico    # mirror favicon
-├── firmware/             # GS3101T-PRO v1.19 updater + SHA-256
+├── firmware/             # firmware archive for all models + SHA256SUMS
+├── update.json           # firmware list used by the driver (points at local copies)
 ├── tools/                # mirror + patch scripts
 ├── docs/                 # screenshots and images for this README
 ├── robots.txt, sitemap.xml

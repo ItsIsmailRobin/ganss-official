@@ -97,13 +97,6 @@ ASSET_FIXES = [
         "done": r"\w+&&await \w+\.closeDevice\(\w+\)\}return location\.pathname",
     },
     {
-        # Give a busy keyboard a little longer before a packet counts as lost.
-        "name": "longer packet timeout",
-        "find": r"timeout:(\w+)=500,maxRetries:(\w+)=3\b",
-        "repl": r"timeout:\1=800,maxRetries:\2=5",
-        "done": r"timeout:\w+=800,maxRetries:\w+=5\b",
-    },
-    {
         # Reconnect any keyboard the browser already allowed on page load, even
         # when the saved "last device" entry is empty.
         "name": "always reconnect allowed devices",
