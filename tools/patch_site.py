@@ -43,20 +43,23 @@ HEAD = f"""{HEAD_START}
 
 BADGE = f"""{BODY_START}
     <style>
-      #mirror-badge{{position:fixed;right:10px;bottom:8px;z-index:2147483000;display:flex;align-items:center;gap:6px;
-        padding:4px 10px;border-radius:999px;background:rgba(20,20,24,.72);color:#e9e9ee;
-        font:500 11px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.2px;
-        -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.25);
-        opacity:.75;transition:opacity .2s;user-select:none;cursor:default}}
-      #mirror-badge:hover{{opacity:1}}
+      #mirror-badge{{position:fixed;right:12px;bottom:10px;z-index:2147483000;display:flex;align-items:center;gap:7px;
+        padding:5px 12px;border-radius:999px;background:rgba(32,32,38,.82);color:#e9e9ee;
+        border:0.5px solid rgba(255,255,255,.12);box-shadow:0 2px 10px rgba(0,0,0,.28);
+        -webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);
+        font:500 11px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.2px;white-space:nowrap;
+        opacity:.85;transition:opacity .2s,border-color .2s;user-select:none;cursor:default}}
+      #mirror-badge:hover,#mirror-badge:focus-visible{{opacity:1;border-color:rgba(255,106,10,.45);outline:none}}
+      #mirror-badge .mb-dot{{width:6px;height:6px;border-radius:50%;background:#FF6A0A;flex:none}}
+      #mirror-badge .mb-sep{{opacity:.4}}
       #mirror-badge b{{color:#FF6A0A;font-weight:600}}
-      #mirror-badge .mb-more{{display:none}}
-      #mirror-badge:hover .mb-more,#mirror-badge:focus .mb-more{{display:inline}}
+      #mirror-badge .mb-more{{max-width:0;overflow:hidden;opacity:0;transition:max-width .3s ease,opacity .2s}}
+      #mirror-badge:hover .mb-more,#mirror-badge:focus-visible .mb-more{{max-width:260px;opacity:.6}}
       @media print{{#mirror-badge{{display:none}}}}
     </style>
-    <div id="mirror-badge" tabindex="0" role="note"
+    <div id="mirror-badge" tabindex="0" role="note" aria-label="Community mirror by Revenger. Not affiliated with GANSS."
       title="Unofficial community mirror, made in case official support ever ends. Not affiliated with GANSS.">
-      Community mirror by <b>Revenger</b><span class="mb-more">&nbsp;· made in case official support ends · not affiliated with GANSS</span>
+      <span class="mb-dot" aria-hidden="true"></span>Community mirror <span class="mb-sep">·</span> <b>Revenger</b><span class="mb-more">&nbsp;· not affiliated with GANSS</span>
     </div>
     {BODY_END}"""
 
