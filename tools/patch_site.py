@@ -3,13 +3,17 @@
 Swaps the favicon, adds search metadata and the corner disclaimer.
 Safe to run more than once: earlier patches are replaced, not duplicated.
 """
+import html as htmlmod
+import json
 import re
 import sys
 from pathlib import Path
 
 SITE_URL = "https://ganss-official.vercel.app/"
 REPO_URL = "https://github.com/ItsIsmailRobin/ganss-official"
-TITLE = "GANSS Web Driver – Community Mirror"
+TITLE = "GANSS Web Driver – Community Mirror · Revenger"
+SITE_NAME = "Community Mirror · Revenger"
+OG_IMAGE = SITE_URL + "docs/screenshots/custom-keys.png"
 DESCRIPTION = (
     "Unofficial community mirror of the GANSS web driver (ganss.driveall.cn). "
     "Works with every GANSS keyboard the official driver supports. Configure your keyboard in Chrome "
@@ -17,9 +21,24 @@ DESCRIPTION = (
     "Not affiliated with GANSS."
 )
 KEYWORDS = (
-    "GANSS, GANSS driver, GANSS web driver, GANSS software, GANSS keyboard driver, all GANSS models, "
-    "GS3101T-PRO, GANSS magnetic keyboard, ganss.driveall.cn, driveall, WebHID keyboard driver, GANSS firmware"
+    "GANSS, GANSS driver, GANSS web driver, GANSS driver download, GANSS software, GANSS keyboard software, "
+    "GANSS keyboard driver, GANSS firmware, GANSS firmware update, GANSS online driver, GANSS driver alternative, "
+    "GANSS community mirror, Revenger, all GANSS models, GANSS magnetic keyboard, GANSS hall effect, "
+    "GANSS rapid trigger, GANSS TFT screen, ganss.driveall.cn, driveall, WebHID keyboard driver"
 )
+DEFAULT_MODELS = ["G61-MAG", "G64-MAG", "G68-MAG", "GS3075T", "GS3087T-PRO", "GS3101T-PRO",
+                  "GS3104T PRO", "GS3108T", "GS3108T-PRO"]
+APP_START, APP_END = "<!-- mirror:seo -->", "<!-- /mirror:seo -->"
+
+
+def models(root: Path) -> list[str]:
+    """Model names from the firmware list, so the page always names every model."""
+    try:
+        data = json.loads((root / "update.json").read_text(encoding="utf-8"))
+        names = sorted({str(e["productName"]).strip() for e in data if isinstance(e, dict) and e.get("productName")})
+        return names or DEFAULT_MODELS
+    except Exception:
+        return DEFAULT_MODELS
 
 HEAD_START, HEAD_END = "<!-- mirror:head -->", "<!-- /mirror:head -->"
 BODY_START, BODY_END = "<!-- mirror:badge -->", "<!-- /mirror:badge -->"
@@ -30,16 +49,27 @@ HEAD = f"""{HEAD_START}
     <meta name="description" content="{DESCRIPTION}" />
     <meta name="keywords" content="{KEYWORDS}" />
     <meta name="author" content="Revenger" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="{SITE_URL}" />
+        <link rel="canonical" href="{SITE_URL}" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="{SITE_URL}" />
     <meta property="og:title" content="{TITLE}" />
     <meta property="og:description" content="{DESCRIPTION}" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:site_name" content="{SITE_NAME}" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="{OG_IMAGE}" />
+    <meta property="og:image:alt" content="GANSS web driver custom keys page" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{TITLE}" />
     <meta name="twitter:description" content="{DESCRIPTION}" />
-    <script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebApplication","name":"{TITLE}","url":"{SITE_URL}","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, macOS, Linux, ChromeOS (Chrome or Edge)","description":"{DESCRIPTION}","author":{{"@type":"Person","name":"Revenger"}},"offers":{{"@type":"Offer","price":"0","priceCurrency":"USD"}}}}</script>
+    <meta name="twitter:image" content="{OG_IMAGE}" />
+    <meta name="application-name" content="{SITE_NAME}" />
+    <meta name="apple-mobile-web-app-title" content="GANSS Driver" />
+    <meta name="theme-color" content="#FF6A0A" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"{SITE_NAME}","alternateName":["GANSS Web Driver Community Mirror","GANSS Driver Mirror"],"url":"{SITE_URL}"}}</script>
+    <script type="application/ld+json">{{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{{"@type":"Question","name":"Is this the official GANSS driver?","acceptedAnswer":{{"@type":"Answer","text":"It is a community mirror of the official GANSS web driver (ganss.driveall.cn) by Revenger. The keyboard code is the same; it is not run by GANSS."}}}},{{"@type":"Question","name":"Which GANSS keyboards work?","acceptedAnswer":{{"@type":"Answer","text":"Every GANSS model the official web driver supports, connected by USB in Chrome or Edge."}}}},{{"@type":"Question","name":"Where can I download GANSS firmware?","acceptedAnswer":{{"@type":"Answer","text":"Inside the driver (accept the update prompt) or from the firmware archive at {REPO_URL}/tree/main/firmware."}}}}]}}</script>
+    <script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebApplication","name":"{TITLE}","url":"{SITE_URL}","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, macOS, Linux, ChromeOS (Chrome or Edge)","description":"{DESCRIPTION}","author":{{"@type":"Person","name":"Revenger","url":"{REPO_URL}"}},"screenshot":"{OG_IMAGE}","browserRequirements":"Requires WebHID (Chrome or Edge)","offers":{{"@type":"Offer","price":"0","priceCurrency":"USD"}}}}</script>
     {HEAD_END}"""
 
 BADGE = f"""{BODY_START}
@@ -59,7 +89,8 @@ BADGE = f"""{BODY_START}
       #mirror-badge .mb-more{{display:inline-flex;max-width:0;overflow:hidden;opacity:0;transition:max-width .3s ease,opacity .2s}}
       #mirror-badge:hover .mb-more,#mirror-badge:focus-within .mb-more{{max-width:260px;opacity:.6}}
       @media print{{#mirror-badge{{display:none}}}}
-      .n-layout-scroll-container.min-h-screen.auto-bg-600{{padding-bottom:64px}}
+      .n-layout-scroll-container.min-h-screen.auto-bg-600,.n-layout-scroll-container.scrollbar{{padding-bottom:64px}}
+      .n-layout-scroll-container :is(.scrollbar,.scrollbar-y,.overflow-auto,.overflow-y-auto){{padding-bottom:32px}}
       @keyframes mirror-fade{{from{{opacity:0}}to{{opacity:1}}}}
       .n-spin-content>.n-layout,.n-layout-scroll-container.min-h-screen.auto-bg-600>*{{animation:mirror-fade .22s ease-out both}}
       @media (prefers-reduced-motion:reduce){{.n-spin-content>.n-layout,.n-layout-scroll-container.min-h-screen.auto-bg-600>*{{animation:none}}}}
@@ -74,8 +105,30 @@ def strip(html: str, start: str, end: str) -> str:
     return re.sub(re.escape(start) + r".*?" + re.escape(end) + r"\n[ \t]*", "", html, flags=re.S)
 
 
-def patch(html: str) -> str:
+def seo_content(names: list[str]) -> str:
+    e = htmlmod.escape
+    items = "".join(f"<li>GANSS {e(n)} driver</li>" for n in names)
+    return f"""{APP_START}
+      <main style="max-width:720px;margin:48px auto;padding:0 20px;font:15px/1.6 system-ui,sans-serif;color:#2c2c2c">
+        <h1 style="font-size:24px">GANSS Web Driver – Community Mirror · Revenger</h1>
+        <p>Configure any GANSS keyboard in Chrome or Edge over USB: key remapping, RGB lighting, macros (shortcut commands),
+        advanced keys such as rapid trigger, DKS and SOCD, the TFT screen, profiles and firmware updates. This is the official GANSS
+        web driver from ganss.driveall.cn, mirrored by Revenger for the community in case official support ever ends.
+        Not affiliated with GANSS.</p>
+        <h2 style="font-size:18px">Supported GANSS keyboards</h2>
+        <ul>{items}<li>and every other model the official GANSS driver supports</li></ul>
+        <h2 style="font-size:18px">GANSS firmware download</h2>
+        <p>Firmware for all GANSS models is backed up at <a href="{REPO_URL}/tree/main/firmware">the firmware archive</a>.
+        Source and docs: <a href="{REPO_URL}">github.com/ItsIsmailRobin/ganss-official</a>.</p>
+        <noscript><p>Turn on JavaScript to use the GANSS driver.</p></noscript>
+      </main>
+      {APP_END}"""
+
+
+def patch(html: str, root: Path = Path(".")) -> str:
     html = strip(strip(html, HEAD_START, HEAD_END), BODY_START, BODY_END)
+    html = re.sub(re.escape(APP_START) + r".*?" + re.escape(APP_END), "", html, flags=re.S)
+    html = re.sub(r'<div id="app">\s*</div>', f'<div id="app">\n      {seo_content(models(root))}\n    </div>', html, count=1)
     html = re.sub(r'\s*<link rel="icon"[^>]*>', "", html)
     html = re.sub(r"<title>.*?</title>", f"<title>{TITLE}</title>", html, count=1, flags=re.S)
     if "</head>" not in html or "</body>" not in html:
@@ -122,6 +175,28 @@ ASSET_FIXES = [
         "done": r'\{show:!1\},\{description:\w+\(\(\)=>\[\w+\(\w+,\{quaternary:"",type:"primary",onClick',
         "multi": True,
     },
+    {
+        "name": "Title Case: Shortcut Command",
+        "find": r'="shortcut command"',
+        "repl": r'="Shortcut Command"',
+        "done": r'="Shortcut Command"',
+        "multi": True,
+    },
+    {
+        "name": "Title Case: Wired Connection",
+        "find": r'"wired-connect":"Wired connection"',
+        "repl": r'"wired-connect":"Wired Connection"',
+        "done": r'"wired-connect":"Wired Connection"',
+        "multi": True,
+    },
+    {
+        # Macro ("Shortcut Command") menu icon: a repeat symbol instead of the settings window.
+        "name": "Shortcut Command icon",
+        "find": r'("i-svg:macro-icon",)"i-carbon:gui-management"',
+        "repl": r'\1"i-material-symbols:event-repeat-sharp"',
+        "done": r'"i-svg:macro-icon","i-material-symbols:event-repeat-sharp"',
+        "multi": True,
+    },
 ]
 
 
@@ -147,7 +222,7 @@ def patch_assets(assets: Path) -> bool:
 
 if __name__ == "__main__":
     path = Path(sys.argv[1] if len(sys.argv) > 1 else "index.html")
-    path.write_text(patch(path.read_text(encoding="utf-8")), encoding="utf-8")
+    path.write_text(patch(path.read_text(encoding="utf-8"), path.parent), encoding="utf-8")
     print("patched", path)
     if not patch_assets(path.parent / "assets"):
         print("::warning::Some driver fixes did not apply; check tools/patch_site.py")

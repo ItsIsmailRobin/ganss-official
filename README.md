@@ -2,7 +2,7 @@
 
 <img src="favicon.svg" width="88" alt="GANSS Web Driver Mirror logo">
 
-# GANSS Web Driver – Community Mirror
+# GANSS Web Driver – Community Mirror · Revenger
 
 **A Working Backup of the Official GANSS Web Driver (ganss.driveall.cn) for All GANSS Keyboard Models, So They Can Still Be Set Up if Official Support Ever Ends.**
 
