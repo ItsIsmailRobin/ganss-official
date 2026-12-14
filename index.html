@@ -81,6 +81,9 @@
       #mirror-splash .ms-foot{margin:16px 0 0;font-size:12px;color:rgba(28,20,14,.5)}
       #mirror-splash .ms-visits{display:inline-flex;align-items:center;gap:6px;margin:6px 0 0;font-size:12px;font-weight:600;color:#FF6A0A}
       #mirror-splash .ms-visits[hidden]{display:none}
+      #mirror-splash .ms-visits:not([hidden]){animation:mirror-in .5s ease both}
+      #mirror-badge .mb-visits:not([hidden]){animation:mirror-in .5s ease both}
+      @keyframes mirror-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
       #mirror-splash .ms-visits::before{content:"";width:6px;height:6px;border-radius:50%;background:#FF6A0A}
       @media (prefers-reduced-motion:reduce){#mirror-splash .ms-card,#mirror-splash .ms-bar i,#mirror-splash .ms-logo{animation:none}}
     </style>
@@ -179,18 +182,22 @@
           var usb = document.querySelector('.n-layout-sider i[class*="i-carbon:usb"]');
           var old = document.getElementById("mirror-disc"), side = old && old.closest(".n-layout-sider");
           if (side) old.hidden = side.getBoundingClientRect().width < 160;
-          if (!usb || document.getElementById("mirror-disc")) return;
-          var row = usb.parentElement;
-          var b = document.createElement("button");
-          b.id = "mirror-disc"; b.type = "button"; b.textContent = "Disconnect";
-          b.addEventListener("click", function () {
-            var go = function () { location.href = "/"; };
-            if (!navigator.hid) return go();
-            navigator.hid.getDevices().then(function (list) {
-              return Promise.all(list.map(function (d) { return d.opened ? d.close() : null; }));
-            }).then(go, go);
-          });
-          row.appendChild(b);
+          if (!usb) return;
+          var row = usb.parentElement, b = document.getElementById("mirror-disc");
+          if (!b) {
+            b = document.createElement("button");
+            b.id = "mirror-disc"; b.type = "button"; b.textContent = "Disconnect";
+            b.addEventListener("click", function () {
+              var go = function () { location.href = "/"; };
+              if (!navigator.hid) return go();
+              navigator.hid.getDevices().then(function (list) {
+                return Promise.all(list.map(function (d) { return d.opened ? d.close() : null; }));
+              }).then(go, go);
+            });
+          }
+          // The app re-renders this row when the sidebar is folded and opened again;
+          // keep the button as the row's last item so it stays after the battery icon.
+          if (b.parentElement !== row || row.lastElementChild !== b) row.appendChild(b);
         }
         var queued = 0;
         function later() { if (!queued) queued = requestAnimationFrame(function () { queued = 0; fit(); addDisconnect(); }); }
