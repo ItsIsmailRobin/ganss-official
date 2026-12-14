@@ -3,7 +3,7 @@
 Every firmware file the official GANSS web driver offers, for **all models**, backed up automatically
 by [`tools/mirror_firmware.py`](../tools/mirror_firmware.py). Older versions are kept when GANSS replaces them.
 
-**9 files · 25.4 MB · last checked 2026-12-13**
+**9 files · 25.4 MB · last checked 2026-12-14**
 
 > The easiest way to update is inside the driver: open [ganss-official.vercel.app](https://ganss-official.vercel.app),
 > connect your keyboard and accept the update prompt. It uses these same files.

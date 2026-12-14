@@ -7,7 +7,7 @@
     "size": 2482128,
     "sha256": "8ba0dee9481b2ce27ce3b72402588e58cb0d1a2a27202b91aefc7ac1251bf194",
     "firstSeen": "2026-12-13",
-    "lastListed": "2026-12-13"
+    "lastListed": "2026-12-14"
   },
   "firmware/G64-MAG_V1.20.exe": {
     "productName": "G64-MAG",
@@ -17,7 +17,7 @@
     "size": 2452384,
     "sha256": "ad6f18693931de6518c539b539f10459b0d10e0a7531f11330b649f5363309e8",
     "firstSeen": "2026-12-13",
-    "lastListed": "2026-12-13"
+    "lastListed": "2026-12-14"
   },
   "firmware/G68-MAG_V1.21.exe": {
     "productName": "G68-MAG",
@@ -27,7 +27,7 @@
     "size": 2452384,
     "sha256": "2bd261953b1c7c35b8aa031fc0d4fac6f5382337d0175b726a917e8b5526d04a",
     "firstSeen": "2026-12-13",
-    "lastListed": "2026-12-13"
+    "lastListed": "2026-12-14"
   },
   "firmware/GS3075T_V1.10.exe": {
     "productName": "GS3075T",
@@ -37,7 +37,7 @@
     "size": 2032032,
     "sha256": "8876ff2f38551d4f0e71e37329885c1094e3b07e82aef6e6a42b4ef885117686",
     "firstSeen": "2026-12-13",
-    "lastListed": "2026-12-13"
+    "lastListed": "2026-12-14"
   },
   "firmware/GS3087T-PRO_V1.18.exe": {
     "productName": "GS3087T-PRO",
@@ -47,7 +47,7 @@
     "size": 2214816,
     "sha256": "28042190a0c7f60061d421c2e03737cc4ade814c6de089e47de7390c3734fd5b",
     "firstSeen": "2026-12-13",
-    "lastListed": "2026-12-13"
+    "lastListed": "2026-12-14"
   },
   "firmware/GS3101T-PRO_V1.19.exe": {
     "productName": "GS3101T-PRO",
@@ -57,7 +57,7 @@
     "size": 2214816,
     "sha256": "41fb6389bd6cbca39f9f84439ed274c46d6c04c41c3f6a601368ad60e2c518d5",
     "firstSeen": "2026-12-13",
-    "lastListed": "2026-12-13"
+    "lastListed": "2026-12-14"
   },
   "firmware/GS3104T-PRO_V1.15.exe": {
     "productName": "GS3104T PRO",
@@ -67,7 +67,7 @@
     "size": 2018208,
     "sha256": "08e1078ae0dba6bfa5002bb3e489e7cba7f6c2cee7c8bf832f16e86f6a111d1c",
     "firstSeen": "2026-12-13",
-    "lastListed": "2026-12-13"
+    "lastListed": "2026-12-14"
   },
   "firmware/GS3108T-PRO_V1.18.exe": {
     "productName": "GS3108T-PRO",
@@ -77,7 +77,7 @@
     "size": 2246048,
     "sha256": "9558c736f2f81c2a238828e40803345969080edf50dcc3e5d0cd3f42451cf260",
     "firstSeen": "2026-12-13",
-    "lastListed": "2026-12-13"
+    "lastListed": "2026-12-14"
   },
   "firmware/GS3108T_V1.27.exe": {
     "productName": "GS3108T",
@@ -87,6 +87,6 @@
     "size": 8561568,
     "sha256": "9c454867cd065d59b579497c5418456febbd63f5f4602535e91025d3ca39e8d5",
     "firstSeen": "2026-12-13",
-    "lastListed": "2026-12-13"
+    "lastListed": "2026-12-14"
   }
 }
