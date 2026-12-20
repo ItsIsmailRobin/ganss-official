@@ -79,9 +79,9 @@
       #mirror-splash .ms-btn:active{transform:translateY(0) scale(.98)}
       #mirror-splash .ms-btn:focus-visible{outline:2px solid #FF6A0A;outline-offset:3px}
       #mirror-splash .ms-foot{margin:16px 0 0;font-size:12px;color:rgba(28,20,14,.5)}
-      #mirror-splash .ms-visits{display:inline-flex;align-items:center;gap:6px;margin:6px 0 0;font-size:12px;font-weight:600;color:#FF6A0A}
-      #mirror-splash .ms-visits[hidden]{display:none}
-      #mirror-splash .ms-visits:not([hidden]){animation:mirror-in .5s ease both}
+      #mirror-splash .ms-visits{display:inline-flex;align-items:center;gap:6px;min-height:20px;line-height:20px;margin:6px 0 0;font-size:12px;
+        font-weight:600;color:#FF6A0A;opacity:0;transform:translateY(4px);transition:opacity .8s ease,transform .8s ease}
+      #mirror-splash .ms-visits.is-on{opacity:1;transform:none}
       #mirror-badge .mb-visits:not([hidden]){animation:mirror-in .5s ease both}
       @keyframes mirror-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
       #mirror-splash .ms-visits::before{content:"";width:6px;height:6px;border-radius:50%;background:#FF6A0A}
@@ -102,7 +102,7 @@
           <a class="ms-btn ms-fw" href="https://github.com/ItsIsmailRobin/ganss-official/tree/main/firmware" target="_blank" rel="noopener">GANSS Firmware Download</a>
         </div>
         <p class="ms-foot">Not affiliated with GANSS</p>
-        <p class="ms-visits" id="ms-visits" hidden></p>
+        <p class="ms-visits" id="ms-visits" aria-live="polite"></p>
         <noscript><p>Turn on JavaScript to use the GANSS driver.</p></noscript>
       </main>
     </div>
@@ -206,19 +206,17 @@
         document.addEventListener("transitionend", later, true);
         document.addEventListener("click", function () { setTimeout(later, 350); }, true);
 
-        // Lifetime visits: each browser is counted once.
-        var api = "https://abacus.jasoncameron.dev/", key = "ganss-official.vercel.app/visits", seen = false;
-        try { seen = localStorage.getItem("mirror-visited") === "1"; } catch (e) {}
-        fetch(api + (seen ? "get/" : "hit/") + key, { cache: "no-store" })
+        // Lifetime page visits: every page load counts once.
+        var api = "https://abacus.jasoncameron.dev/", key = "ganss-official.vercel.app/visits";
+        fetch(api + "hit/" + key, { cache: "no-store" })
           .then(function (r) { if (!r.ok) throw r; return r.json(); })
           .then(function (d) {
             var n = Number(d && d.value);
             if (!isFinite(n) || n < 1) return;
-            try { localStorage.setItem("mirror-visited", "1"); } catch (e) {}
             document.getElementById("mirror-visits-n").textContent = n.toLocaleString("en-US") + (n === 1 ? " Visit" : " Visits");
             document.getElementById("mirror-visits").hidden = false;
             var sv = document.getElementById("ms-visits");
-            if (sv) { sv.textContent = n.toLocaleString("en-US") + (n === 1 ? " Page Visit" : " Page Visits"); sv.hidden = false; }
+            if (sv) { sv.textContent = n.toLocaleString("en-US") + (n === 1 ? " Page Visit" : " Page Visits"); sv.classList.add("is-on"); }
           })
           .catch(function () {});
       })();
