@@ -14,12 +14,11 @@ SITE_URL = "https://ganss-official.vercel.app/"
 REPO_URL = "https://github.com/ItsIsmailRobin/ganss-official"
 TITLE = "GANSS Web Driver – Community Mirror · Revenger"
 SITE_NAME = "Community Mirror · Revenger"
-OG_IMAGE = SITE_URL + "docs/screenshots/custom-keys.png"
+OG_IMAGE = SITE_URL + "og-image.png"
+OG_ALT = "GANSS Web Driver – Community Mirror By Revenger"
 DESCRIPTION = (
-    "Unofficial community mirror of the GANSS web driver (ganss.driveall.cn). "
-    "Works with every GANSS keyboard the official driver supports. Configure your keyboard in Chrome "
-    "or Edge over USB: key remapping, RGB lighting, macros, advanced keys and screen. "
-    "Not affiliated with GANSS."
+    "Community mirror of the GANSS Web Driver by Revenger. Remap keys, RGB lighting, macros, "
+    "advanced keys and firmware for every GANSS keyboard, free in your browser."
 )
 KEYWORDS = (
     "GANSS, GANSS driver, GANSS web driver, GANSS driver download, GANSS software, GANSS keyboard software, "
@@ -93,11 +92,19 @@ HEAD = f"""{HEAD_START}
     <meta property="og:site_name" content="{SITE_NAME}" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:image" content="{OG_IMAGE}" />
-    <meta property="og:image:alt" content="GANSS web driver custom keys page" />
+    <meta property="og:image:secure_url" content="{OG_IMAGE}" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{OG_ALT}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{TITLE}" />
     <meta name="twitter:description" content="{DESCRIPTION}" />
     <meta name="twitter:image" content="{OG_IMAGE}" />
+    <meta name="twitter:image:alt" content="{OG_ALT}" />
+    <meta name="twitter:url" content="{SITE_URL}" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="format-detection" content="telephone=no" />
     <meta name="application-name" content="{SITE_NAME}" />
     <meta name="apple-mobile-web-app-title" content="GANSS Driver" />
     <meta name="theme-color" content="#FF6A0A" />
