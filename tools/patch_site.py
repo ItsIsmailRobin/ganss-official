@@ -17,14 +17,17 @@ SITE_NAME = "Community Mirror · Revenger"
 OG_IMAGE = SITE_URL + "og-image.png"
 OG_ALT = "GANSS logo"
 DESCRIPTION = (
-    "Community mirror of the GANSS Web Driver by Revenger. Remap keys, RGB lighting, macros, "
-    "advanced keys and firmware for every GANSS keyboard, free in your browser."
+    "GANSS Web Driver Community Mirror By Revenger. Remap Keys, RGB Lighting, Macros, Advanced Keys "
+    "And Firmware Updates For Every GANSS Keyboard, Free In Chrome Or Edge."
 )
+DESCRIPTION_ZH = "GANSS 网页驱动社区镜像 By Revenger：在浏览器中为所有 GANSS 键盘改键、设置 RGB 灯光、宏、高级按键和固件升级，免费使用。"
 KEYWORDS = (
-    "GANSS, GANSS driver, GANSS web driver, GANSS driver download, GANSS software, GANSS keyboard software, "
-    "GANSS keyboard driver, GANSS firmware, GANSS firmware update, GANSS online driver, GANSS driver alternative, "
-    "GANSS community mirror, Revenger, all GANSS models, GANSS magnetic keyboard, GANSS hall effect, "
-    "GANSS rapid trigger, GANSS TFT screen, ganss.driveall.cn, driveall, WebHID keyboard driver"
+    "GANSS, GANSS Driver, GANSS Web Driver, GANSS Driver Download, GANSS Software, GANSS Keyboard Software, "
+    "GANSS Keyboard Driver, GANSS Firmware, GANSS Firmware Update, GANSS Online Driver, GANSS Driver Alternative, "
+    "GANSS Community Mirror, Revenger, All GANSS Models, GANSS Magnetic Keyboard, GANSS Hall Effect, "
+    "GANSS Rapid Trigger, GANSS TFT Screen, GS3101T-PRO, ganss.driveall.cn, driveall, WebHID Keyboard Driver, "
+    "GANSS 驱动, GANSS 网页驱动, GANSS 键盘驱动, GANSS 驱动下载, GANSS 软件, GANSS 固件, GANSS 固件升级, "
+    "GANSS 磁轴键盘, GANSS 改键, GANSS 灯光设置"
 )
 DEFAULT_MODELS = ["G61-MAG", "G64-MAG", "G68-MAG", "GS3075T", "GS3087T-PRO", "GS3101T-PRO",
                   "GS3104T PRO", "GS3108T", "GS3108T-PRO"]
@@ -91,6 +94,8 @@ HEAD = f"""{HEAD_START}
     <meta property="og:description" content="{DESCRIPTION}" />
     <meta property="og:site_name" content="{SITE_NAME}" />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta name="description" lang="zh-CN" content="{DESCRIPTION_ZH}" />
     <meta property="og:image" content="{OG_IMAGE}" />
     <meta property="og:image:secure_url" content="{OG_IMAGE}" />
     <meta property="og:image:type" content="image/png" />
@@ -110,7 +115,7 @@ HEAD = f"""{HEAD_START}
     <meta name="theme-color" content="#FF6A0A" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-    <script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"{SITE_NAME}","alternateName":["GANSS Web Driver Community Mirror","GANSS Driver Mirror"],"url":"{SITE_URL}"}}</script>
+    <script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"{SITE_NAME}","alternateName":["GANSS Web Driver Community Mirror","GANSS Driver Mirror","GANSS 网页驱动","GANSS 驱动"],"inLanguage":["en","zh-CN"],"url":"{SITE_URL}"}}</script>
     <script type="application/ld+json">{{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{{"@type":"Question","name":"Is this the official GANSS driver?","acceptedAnswer":{{"@type":"Answer","text":"It is a community mirror of the official GANSS web driver (ganss.driveall.cn) by Revenger. The keyboard code is the same; it is not run by GANSS."}}}},{{"@type":"Question","name":"Which GANSS keyboards work?","acceptedAnswer":{{"@type":"Answer","text":"Every GANSS model the official web driver supports, connected by USB in Chrome or Edge."}}}},{{"@type":"Question","name":"Where can I download GANSS firmware?","acceptedAnswer":{{"@type":"Answer","text":"Inside the driver (accept the update prompt) or from the firmware archive at {REPO_URL}/tree/main/firmware."}}}}]}}</script>
     <script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebApplication","name":"{TITLE}","url":"{SITE_URL}","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, macOS, Linux, ChromeOS (Chrome or Edge)","description":"{DESCRIPTION}","author":{{"@type":"Person","name":"Revenger","url":"{REPO_URL}"}},"screenshot":"{OG_IMAGE}","browserRequirements":"Requires WebHID (Chrome or Edge)","offers":{{"@type":"Offer","price":"0","priceCurrency":"USD"}}}}</script>
     {HEAD_END}"""
@@ -265,6 +270,7 @@ def seo_content(names: list[str]) -> str:
       #mirror-splash .ms-sub{{display:inline-block;margin:10px 0 0;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:600;color:#FF6A0A;
         background:rgba(255,106,10,.08);border:1px solid rgba(255,106,10,.22)}}
       #mirror-splash .ms-desc{{margin:16px auto 0;max-width:480px;font-size:14px;color:rgba(28,20,14,.66)}}
+      #mirror-splash .ms-zh{{margin:6px auto 0;max-width:470px;font-size:12.5px;color:rgba(28,20,14,.5)}}
       #mirror-splash h2{{margin:22px 0 10px;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:rgba(28,20,14,.45)}}
       #mirror-splash ul{{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}}
       #mirror-splash li{{padding:4px 11px;border-radius:99px;font-size:12px;font-weight:600;background:rgba(255,106,10,.07);
@@ -299,6 +305,7 @@ def seo_content(names: list[str]) -> str:
         <p class="ms-sub">Community Mirror By Revenger</p>
         <p class="ms-desc">Configure any GANSS keyboard in Chrome or Edge over USB: key remapping, RGB lighting,
         macros, advanced keys like rapid trigger, DKS and SOCD, the TFT screen, profiles and firmware updates.</p>
+        <p class="ms-zh" lang="zh-CN">{DESCRIPTION_ZH}</p>
         <h2>Supported GANSS keyboards</h2>
         <ul>{chips}<li>All other GANSS models</li></ul>
         <div class="ms-bar" aria-hidden="true"><i></i></div>
