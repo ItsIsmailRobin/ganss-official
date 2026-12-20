@@ -15,7 +15,7 @@ REPO_URL = "https://github.com/ItsIsmailRobin/ganss-official"
 TITLE = "GANSS Web Driver – Community Mirror · Revenger"
 SITE_NAME = "Community Mirror · Revenger"
 OG_IMAGE = SITE_URL + "og-image.png"
-OG_ALT = "GANSS Web Driver – Community Mirror By Revenger"
+OG_ALT = "GANSS logo"
 DESCRIPTION = (
     "Community mirror of the GANSS Web Driver by Revenger. Remap keys, RGB lighting, macros, "
     "advanced keys and firmware for every GANSS keyboard, free in your browser."
