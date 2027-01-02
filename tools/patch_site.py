@@ -14,8 +14,8 @@ SITE_URL = "https://ganss-official.vercel.app/"
 REPO_URL = "https://github.com/ItsIsmailRobin/ganss-official"
 TITLE = "GANSS Web Driver – Community Mirror · Revenger"
 SITE_NAME = "Community Mirror · Revenger"
-OG_IMAGE = SITE_URL + "og-image.png"
-OG_ALT = "GANSS logo"
+OG_IMAGE = SITE_URL + "og-image-2.jpg"
+OG_ALT = "GANSS Web Driver, a community mirror for keys and lights, over a red-lit keyboard"
 DESCRIPTION = (
     "GANSS Web Driver Community Mirror By Revenger. Remap Keys, RGB Lighting, Macros, Advanced Keys "
     "And Firmware Updates For Every GANSS Keyboard, Free In Chrome Or Edge."
@@ -98,9 +98,9 @@ HEAD = f"""{HEAD_START}
     <meta name="description" lang="zh-CN" content="{DESCRIPTION_ZH}" />
     <meta property="og:image" content="{OG_IMAGE}" />
     <meta property="og:image:secure_url" content="{OG_IMAGE}" />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="840" />
     <meta property="og:image:alt" content="{OG_ALT}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{TITLE}" />
