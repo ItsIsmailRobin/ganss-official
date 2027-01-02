@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="favicon.svg" width="88" alt="GANSS Web Driver Mirror logo">
+<a href="https://ganss-official.vercel.app"><img src="docs/cover.jpg" width="100%" alt="GANSS Web Driver community mirror by Revenger: remap keys and set the lights of GANSS keyboards at ganss-official.vercel.app"></a>
 
 # GANSS Web Driver – Community Mirror · Revenger
 
